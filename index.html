@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharks and rays of the Comoros</title>
+<meta name="claude:search" content="A scrolling story map of shark and ray records around the Comoros islands, drawn as a layered paper-cut seascape. Readers scroll through chapters on camera surveys, deep-water finds, reef species, fisheries landings and protected species, then explore every record on the map with filters and browse an illustrated field guide, in English or French with a language switch. Also called an ArcGIS-style StoryMap, species distribution atlas or interactive field guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Paper-cut seascape: deep teal water in stacked paper layers, white paper islands, IUCN colours for the animals, coral for emphasis */
+:root{color-scheme:dark;--deep:#0d3238;--deep2:#123e45;--teal:#0e7b82;--aqua:#2aa7a8;--mint:#90d8d0;--paper:#f3faf7;--paper2:#e3f2ed;--ink:#0d2a2f;--soft:#4d6d72;--coral:#ff7a59;--sun:#f2c14e;--serif:"Young Serif",Georgia,serif;--sans:Figtree,system-ui,sans-serif;--it:Newsreader,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--deep);color:#eaf6f3;font:16.5px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0}
+a{color:inherit}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.sci{font-family:var(--it);font-style:italic}
+.paper{background:var(--paper);color:var(--ink);border-radius:20px;box-shadow:0 2px 0 #cfe6df,0 14px 34px rgba(2,24,28,.38)}
+.num{font-family:var(--serif);font-variant-numeric:lining-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html:not([data-lang=fr]) [data-l=fr],html[data-lang=fr] [data-l=en]{display:none!important}
+</style>
+<script>try{var l=localStorage.getItem('cs-lang')}catch(e){}if(l!=='fr'&&l!=='en')l=/^fr/i.test(navigator.language||'')?'fr':'en';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;if(l==='fr')document.title='Requins et raies des Comores';</script>
+</head>
+<body>
+
+<style>
+.top{position:absolute;top:0;left:0;right:0;z-index:30;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:12px clamp(14px,3vw,28px);pointer-events:none}
+.brand{pointer-events:auto;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:#eaf6f3;text-decoration:none;background:rgba(13,50,56,.72);backdrop-filter:blur(6px);border-radius:99px;padding:5px 14px 5px 5px}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.nav{pointer-events:auto;display:flex;gap:4px;overflow-x:auto;background:rgba(13,50,56,.72);backdrop-filter:blur(6px);border-radius:99px;padding:4px}
+.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px}
+.nav a:hover{background:rgba(255,255,255,.12)}
+.right{display:flex;gap:8px;align-items:center;pointer-events:auto;min-width:0}
+.langsw{flex:none;display:flex;background:rgba(13,50,56,.72);backdrop-filter:blur(6px);border-radius:99px;padding:4px}
+.langsw button{border:0;background:none;color:#eaf6f3;font-weight:700;font-size:13.5px;min-width:44px;min-height:36px;border-radius:99px;cursor:pointer}
+.langsw button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+@media(min-width:900px){.top{position:fixed}}
+@media(max-width:600px){.brand>span{display:none}.nav a{padding:8px 10px}}
+</style>
+<header class="top">
+  <a class="brand" href="#story"><i><svg width="16" height="12" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 13c6-6 13-8 21-6l7-6-2 9 2 9-7-5c-8 2-15 0-21-1z" fill="#0e7b82"/></svg></i><span><span data-l="en">CORDIO East Africa · Comoros sharks and rays</span><span data-l="fr">CORDIO East Africa · Requins et raies des Comores</span></span></a>
+  <div class="right">
+    <nav class="nav scroll" aria-label="Sections"><a href="#story"><span data-l="en">Story</span><span data-l="fr">Récit</span></a><a href="#ch-explore"><span data-l="en">Explore</span><span data-l="fr">Explorer</span></a><a href="#guide"><span data-l="en">Field guide</span><span data-l="fr">Guide</span></a><a href="#data"><span data-l="en">Data</span><span data-l="fr">Données</span></a></nav>
+    <div class="langsw" role="group" aria-label="Language / Langue"><button data-set="en" aria-pressed="true" lang="en">EN</button><button data-set="fr" aria-pressed="false" lang="fr">FR</button></div>
+  </div>
+</header>
+
+<style>
+#story{position:relative}
+.mapwrap{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#173f47}
+#map{display:block;width:100%;height:100%;touch-action:pan-y}
+#map .z path{vector-effect:non-scaling-stroke}
+#map .band{transition:opacity .4s}
+#map .wl{fill:none;stroke:#e9fbf7;stroke-linejoin:round;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{stroke-opacity:.05}}
+#map .L{opacity:0;transition:opacity .7s;pointer-events:none}
+#map.on-drops .L-drops,#map.on-rec .L-rec,#map.on-rings .L-rings,#map.on-catch .L-catch,#map.on-pa .L-pa{opacity:1;pointer-events:auto}
+#map .lbl{font:600 13px var(--sans);fill:#0d2a2f;paint-order:stroke;stroke:#f3faf7;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+#map .lbl.isl{font:16px var(--serif);fill:#f3faf7;stroke:#0d3238;stroke-width:5px}
+#map .lbl.water{font:italic 500 15px var(--it);fill:#d8f3ee;stroke:none;letter-spacing:.02em}
+#map .lbl.pa{font:italic 500 13.5px var(--it);fill:#fff7d6;stroke:#0d3238;stroke-width:4px}
+#map .drop{stroke:#fff;stroke-width:1.6;cursor:pointer;transition:r .2s}
+#map .rec{cursor:pointer}
+#map .rec .halo{fill:none;stroke:#fff;stroke-width:2}
+#map .rec.site .halo{stroke-dasharray:2.5 2.5}
+#map .rec .dot{stroke:#0d2a2f;stroke-width:1.2}
+#map .rec.dim,#map .bead.dim{opacity:.18}
+#map .ring{fill:none;stroke:#f3faf7;stroke-opacity:.55;stroke-width:1.4;stroke-dasharray:1 5;stroke-linecap:round}
+#map .bead{cursor:pointer}
+#map .bead circle{stroke:#fff;stroke-width:1.6}
+#map .bead.higher circle{stroke-dasharray:2 2}
+#map .pulse{fill:none;stroke:var(--sun);stroke-width:2.5;animation:pulse 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.2)}}
+.mapui{position:absolute;right:clamp(12px,2vw,24px);bottom:76px;z-index:5}
+.legend{position:absolute;right:clamp(12px,2vw,24px);top:76px;z-index:5;background:rgba(13,50,56,.84);backdrop-filter:blur(6px);border-radius:14px;padding:10px 12px;font-size:12.5px;line-height:1.35;max-width:256px}
+.legend b{font-weight:600;display:block;margin:2px 0 4px}
+.legend .row{display:flex;flex-wrap:wrap;gap:4px 10px}
+.legend .sw{display:inline-flex;align-items:center;gap:5px}
+.legend .sw i{width:11px;height:11px;border-radius:50%;border:1.5px solid #fff;display:inline-block}
+.legend .depth{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:2px 0}
+.legend .depth i{flex:1}
+.legend details summary{cursor:pointer;font-weight:600;list-style:none}
+.legend details summary::after{content:" +";opacity:.7}
+.legend details[open] summary::after{content:" −"}
+.zoombtns{display:none;gap:6px}
+.explore .zoombtns{display:flex}
+.zoombtns button{width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.scalebar{position:absolute;right:calc(clamp(12px,2vw,24px) + 56px);bottom:clamp(12px,2vw,24px);font-size:12px;color:#eaf6f3;z-index:4;text-align:right}
+.scalebar i{display:block;height:6px;border:1.5px solid #eaf6f3;border-top:0;margin:0 0 3px auto}
+.north{position:absolute;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);width:44px;height:44px;z-index:4;opacity:.9}
+#status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:15px;color:#d8f3ee;z-index:3}
+.tip{position:absolute;z-index:20;pointer-events:none;width:min(290px,80vw);padding:12px 14px;font-size:14px;line-height:1.45;opacity:0;transition:opacity .15s}
+.tip.show{opacity:1}
+.tip.pinned{pointer-events:auto}
+.tip h4{margin:0 0 2px;font:17px var(--serif)}
+.tip .meta{color:var(--soft);font-size:13px}
+.tip .badge{margin-top:6px}
+</style>
+<section id="story" aria-label="Story map">
+  <div class="mapwrap" id="mapwrap">
+    <svg id="map" role="img" aria-label="Map of the Comoros archipelago showing shark and ray records"></svg>
+    <p id="status"><span data-l="en">Loading the map…</span><span data-l="fr">Chargement de la carte…</span></p>
+    <svg class="north" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#f3faf7"/><path d="M22 6l7 22-7-5-7 5z" fill="#0e7b82"/><path d="M22 6l7 22-7-5z" fill="#0d3238"/><text x="22" y="40" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="9" fill="#0d2a2f">N</text></svg>
+    <div class="scalebar" id="scalebar"><i></i><span></span></div>
+    <div class="mapui">
+      <div class="zoombtns"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view">⟲</button></div>
+    </div>
+      <div class="legend" id="legend">
+        <details open><summary><span data-l="en">Map key</span><span data-l="fr">Légende</span></summary>
+          <b><span data-l="en">IUCN Red List status</span><span data-l="fr">Statut Liste rouge UICN</span></b>
+          <div class="row" id="lgIucn"></div>
+          <b style="margin-top:8px">Positions</b>
+          <div class="row"><span class="sw"><i style="background:#fc7f3f"></i><span data-l="en">exact</span><span data-l="fr">exacte</span></span><span class="sw"><i style="background:#fc7f3f;border-style:dashed"></i><span data-l="en">named site, approximate</span><span data-l="fr">site nommé, approximative</span></span></div>
+          <div class="row"><span class="sw"><i style="background:var(--coral)"></i><span data-l="en">camera drop, shark or ray seen</span><span data-l="fr">caméra, requin ou raie observé</span></span><span class="sw"><i style="background:transparent"></i><span data-l="en">camera drop, none seen</span><span data-l="fr">caméra, rien observé</span></span></div>
+          <div style="margin-top:4px"><span data-l="en">Beads on the dotted ring: species recorded at that island</span><span data-l="fr">Perles sur l'anneau pointillé : espèces signalées sur cette île</span></div>
+          <b style="margin-top:8px"><span data-l="en">Seafloor</span><span data-l="fr">Fonds marins</span></b>
+          <div class="depth"><i style="background:#8fd8cf"></i><i style="background:#3fb1b0"></i><i style="background:#16848a"></i><i style="background:#125e67"></i><i style="background:#173f47"></i></div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px"><span>0</span><span>200</span><span>1,000</span><span>2,000</span><span>3,000+ m</span></div>
+        </details>
+      </div>
+    <div class="tip paper" id="tip" role="status"></div>
+  </div>
+
+<style>
+.steps{position:relative;margin-top:-100vh;margin-top:-100svh;z-index:10;pointer-events:none}
+.step{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:90px clamp(14px,3vw,40px) 40px}
+.card{pointer-events:auto;width:min(450px,40vw);padding:26px 28px;position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:20px;background:var(--paper2);transform:rotate(-1.6deg) translate(-6px,6px);z-index:-1;box-shadow:0 8px 20px rgba(2,24,28,.3)}
+.card h2{font-size:clamp(28px,3vw,38px);margin-bottom:12px;color:var(--ink)}
+.card p{margin:0 0 12px}
+.card p:last-child{margin-bottom:0}
+.card .kick{font-size:14px;font-weight:600;color:var(--teal);margin-bottom:8px}
+.card .note{font-size:13.5px;color:var(--soft)}
+.card b,.card strong{font-weight:700}
+.card .hl{color:#c4421f;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.stat{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 1px 0 #d6ebe5}
+.stat .num{font-size:30px;line-height:1;color:var(--teal);display:block}
+.stat>span:last-child{font-size:13.5px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+.stat.hot .num{color:#c4421f}
+.chart{margin:14px 0 6px;width:100%}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font:12px var(--sans);fill:var(--soft)}
+.chart .lab{font:600 12.5px var(--sans);fill:var(--ink)}
+.cue{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--teal);margin-top:6px}
+.cue svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+@media(max-width:899px){
+  .step{align-items:flex-end;padding:0 10px 18px}
+  .card{width:100%;max-width:560px;margin:0 auto;padding:20px 20px;max-height:none}
+  .step:not(.hero-step){min-height:115svh}
+}
+</style>
+  <div class="steps" id="steps">
+
+<style>
+.hero-step{align-items:center}
+.hero-card{width:min(540px,46vw);padding:30px 30px 26px}
+.hero-card h1{font-size:clamp(38px,5vw,58px);color:var(--ink);margin:4px 0 14px}
+.hero-card .lede{font-size:18px;color:#1d4248}
+.hero-photo{position:relative;margin:-4px 0 16px}
+.hero-photo img{display:block;width:100%;height:clamp(150px,20vh,220px);object-fit:cover;clip-path:url(#wave);border-radius:6px}
+.hero-photo figcaption{position:absolute;right:10px;bottom:10px;font-size:11.5px;color:#fff;background:rgba(13,50,56,.6);padding:2px 8px;border-radius:99px}
+.hero-card .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero-card .stat .num{font-size:28px}
+@media(max-width:899px){.hero-step{align-items:flex-end;padding-top:46svh}.hero-card{width:100%}.hero-card .stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+    <section class="step hero-step" data-ch="hero" id="ch-hero">
+      <div class="card paper hero-card">
+        <figure class="hero-photo"><img id="heroImg" src="img/school.jpg" alt="A school of sharks swimming in open blue water, seen from below" width="1600" height="1200"><figcaption>Photo<span data-l="fr">&nbsp;</span>: Pexels via Pixabay</figcaption></figure>
+        <div class="kick"><span data-l="en">Comoros shark and ray database · CORDIO East Africa</span><span data-l="fr">Base de données requins et raies des Comores · CORDIO East Africa</span></div>
+        <h1><span data-l="en">Sharks and rays of the Comoros</span><span data-l="fr">Requins et raies des Comores</span></h1>
+        <p class="lede" data-l="en">Where they have been filmed, seen and landed around Ngazidja, Mwali and Ndzuani. A living map that grows with every camera drop, dive report and landing we add.</p>
+        <p class="lede" data-l="fr">Où ils ont été filmés, observés et débarqués autour de Ngazidja, Mwali et Ndzuani. Une carte vivante qui s'enrichit à chaque caméra posée, chaque récit de plongée et chaque débarquement enregistré.</p>
+        <div class="stats">
+          <div class="stat"><span class="num" data-k="species">25</span><span><span data-l="en">species on record</span><span data-l="fr">espèces signalées</span></span></div>
+          <div class="stat hot"><span class="num" data-k="threatened">19</span><span><span data-l="en">of them threatened</span><span data-l="fr">menacées</span></span></div>
+          <div class="stat"><span class="num" data-k="records">108</span><span><span data-l="en">records</span><span data-l="fr">signalements</span></span></div>
+          <div class="stat"><span class="num" data-k="drops">52</span><span><span data-l="en">camera drops</span><span data-l="fr">caméras posées</span></span></div>
+        </div>
+        <span class="cue"><span data-l="en">Scroll to dive in</span><span data-l="fr">Faites défiler pour plonger</span> <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>
+      </div>
+    </section>
+
+    <section class="step" data-ch="setting" id="ch-setting">
+      <div class="card paper">
+        <div data-l="en">
+        <div class="kick">The setting</div>
+        <h2>Volcanoes at the mouth of the Mozambique Channel</h2>
+        <p>The four islands of the archipelago are the tops of volcanoes. Around them the seafloor drops past 1,000 m and in places beyond 3,000 m, each paper layer on the map marking a step down.</p>
+        <p>Fringing reefs, steep drop-offs and open ocean sit close together, so reef sharks, deep-water species and ocean wanderers can all turn up within reach of the coast.</p>
+        <p>This map brings together every record in our database: research camera drops, dive and community reports, news and social media posts, and sharks measured at landing sites.</p>
+        <p class="note">Seafloor depths are generalised (Natural Earth bathymetry). Island outlines: geoBoundaries.</p>
+        </div>
+        <div data-l="fr">
+        <div class="kick">Le décor</div>
+        <h2>Des volcans à l'entrée du canal du Mozambique</h2>
+        <p>Les quatre îles de l'archipel sont les sommets de volcans. Autour d'elles, les fonds descendent au-delà de 1&nbsp;000&nbsp;m, et par endroits au-delà de 3&nbsp;000&nbsp;m. Chaque couche de papier sur la carte marque une marche de plus vers le fond.</p>
+        <p>Récifs frangeants, tombants abrupts et haute mer se côtoient. Requins de récif, espèces des grands fonds et grands voyageurs du large peuvent donc tous apparaître près des côtes.</p>
+        <p>Cette carte rassemble tous les signalements de notre base de données&nbsp;: caméras posées par nos équipes de recherche, observations de plongeurs et des communautés, presse et réseaux sociaux, et requins mesurés sur les sites de débarquement.</p>
+        <p class="note">Profondeurs généralisées (bathymétrie Natural Earth). Contours des îles&nbsp;: geoBoundaries.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-ch="bruvs" id="ch-bruvs">
+      <div class="card paper">
+        <div class="kick"><span data-l="en">How we look</span><span data-l="fr">Notre méthode</span></div>
+        <h2><span data-l="en">Cameras that wait</span><span data-l="fr">Des caméras qui attendent</span></h2>
+        <p data-l="en">Baited remote underwater video (BRUVS) lets us survey sharks and rays without catching them. A camera sits on the seabed beside a bait canister for one to three hours, and we count every animal that comes in.</p>
+        <p data-l="fr">La vidéo sous-marine appâtée (BRUVS) nous permet d'étudier requins et raies sans les capturer. Une caméra est posée sur le fond à côté d'un panier d'appât pendant une à trois heures, et nous comptons chaque animal qui s'approche.</p>
+        <div class="stats">
+          <div class="stat"><span class="num" data-k="drops">52</span><span><span data-l="en">drops since 2023</span><span data-l="fr">caméras posées depuis 2023</span></span></div>
+          <div class="stat"><span class="num" data-k="hours">70.1</span><span><span data-l="en">hours of footage</span><span data-l="fr">heures de vidéo</span></span></div>
+          <div class="stat"><span class="num" data-k="depthRange">2–1,025 m</span><span><span data-l="en">depth range</span><span data-l="fr">profondeurs</span></span></div>
+          <div class="stat hot"><span class="num" data-k="dropsDetect">8</span><span><span data-l="en">drops with a shark or ray</span><span data-l="fr">avec un requin ou une raie</span></span></div>
+        </div>
+        <div class="chart" id="depthChart" aria-label="Depth of every camera drop by area"></div>
+        <p class="note" data-l="en">One dot per drop, by area and depth (log scale). Filled: a shark or ray was recorded. We map the empty drops too: where we looked and saw nothing matters as much as the sightings.</p>
+        <p class="note" data-l="fr">Un point par caméra posée, par zone et par profondeur (échelle logarithmique). Point plein&nbsp;: un requin ou une raie a été enregistré. Nous cartographions aussi les poses sans observation&nbsp;: savoir où l'on a cherché sans rien voir compte autant que les observations.</p>
+      </div>
+    </section>
+
+    <section class="step" data-ch="raya" id="ch-raya">
+      <div class="card paper">
+        <div data-l="en">
+        <div class="kick">Raya bank and the deep</div>
+        <h2>Lowering cameras to 1,025 m</h2>
+        <p>West of Ngazidja the Raya bank rises out of deep water. In November 2023 we lowered cameras down its flanks, from 260 m to 1,025 m.</p>
+        <p>At 636 m a <b>giant stingray</b>, <span class="sci">Plesiobatis daviesi</span>, came to the bait. At 260 m another visitor could not be identified. Off Iconi, a camera at 305 m filmed a <b>sixgill or sevengill shark</b> (family Hexanchidae).</p>
+        <p>Eight shallow drops on top of the bank in October 2025, at 15 to 20 m, recorded none. A <b>blue shark</b> landed from the bank was reported in April 2024.</p>
+        </div>
+        <div data-l="fr">
+        <div class="kick">Le banc de Raya et les grands fonds</div>
+        <h2>Des caméras descendues à 1&nbsp;025&nbsp;m</h2>
+        <p>À l'ouest de Ngazidja, le banc de Raya s'élève depuis les grands fonds. En novembre 2023, nous avons descendu des caméras le long de ses flancs, de 260 à 1&nbsp;025&nbsp;m.</p>
+        <p>À 636&nbsp;m, une grande raie des profondeurs, <span class="sci">Plesiobatis daviesi</span>, est venue à l'appât. À 260&nbsp;m, un autre visiteur n'a pas pu être identifié. Au large d'Iconi, une caméra posée à 305&nbsp;m a filmé un <b>requin à six ou sept fentes branchiales</b> (famille des Hexanchidae).</p>
+        <p>Huit poses peu profondes au sommet du banc en octobre 2025, entre 15 et 20&nbsp;m, n'ont rien enregistré. Un <b>requin bleu</b> débarqué depuis le banc a été signalé en avril 2024.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-ch="north" id="ch-north">
+      <div class="card paper">
+        <div data-l="en">
+        <div class="kick">Mitsamiouli-Ndroude National Park, Ngazidja</div>
+        <h2>Seven hammerheads on one camera</h2>
+        <p>In September 2026 we set 13 cameras inside the park, at 20 to 48 m. One drop off Sada, at 41 m, filmed <span class="hl">seven hammerheads at once</span>. The species is still to be confirmed from the footage; both hammerheads on our reference list are Critically Endangered.</p>
+        <p>Off Hantsindzi and Ndroude the cameras also recorded <b>blotched fantail rays</b> and a stingray not yet identified to species.</p>
+        </div>
+        <div data-l="fr">
+        <div class="kick">Parc national de Mitsamiouli-Ndroude, Ngazidja</div>
+        <h2>Sept requins-marteaux devant une seule caméra</h2>
+        <p>En septembre 2026, nous avons posé 13 caméras dans le parc, entre 20 et 48&nbsp;m. Une caméra au large de Sada, à 41&nbsp;m, a filmé <span class="hl">sept requins-marteaux à la fois</span>. L'espèce reste à confirmer à partir des images&nbsp;; les deux requins-marteaux de notre liste de référence sont en danger critique.</p>
+        <p>Au large de Hantsindzi et de Ndroude, les caméras ont aussi enregistré des <b>pastenagues éventail</b> et une pastenague pas encore identifiée à l'espèce.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-ch="mwali" id="ch-mwali">
+      <div class="card paper">
+        <div class="kick">Mwali</div>
+        <div data-l="en">
+        <h2>The best-watched waters</h2>
+        <p><b class="num" data-k="mwaliRecords">66</b> of our <span data-k="records">108</span> records and <b class="num" data-k="mwaliSpecies">17</b> species come from Mwali. Divers and dive operators have shared photos since 2013, and CORDIO teams work in Mohéli National Park.</p>
+        <p>Grey reef sharks gather at Mchaco, where a diver counted 12 together in 2018. Whitetip and blacktip reef sharks, tawny nurse sharks, reef mantas, spotted eagle rays, porcupine and cowtail rays all appear in the record.</p>
+        <p>Fourteen camera drops in the park in 2025 found a coach whipray and a blotched fantail ray.</p>
+        <p class="note">Many older reports name a dive site but give no coordinates. Rather than guess a position, we hang those species on the island's ring. Click a bead for the species.</p>
+        </div>
+        <div data-l="fr">
+        <h2>Les eaux les mieux suivies</h2>
+        <p><b class="num" data-k="mwaliRecords">66</b> de nos <span data-k="records">108</span> signalements et <b class="num" data-k="mwaliSpecies">17</b> espèces proviennent de Mwali. Plongeurs et clubs de plongée partagent leurs photos depuis 2013, et les équipes de CORDIO travaillent dans le Parc national de Mohéli.</p>
+        <p>Les requins gris de récif se rassemblent à Mchaco, où un plongeur en a compté 12 ensemble en 2018. Requins corail, requins à pointes noires, requins nourrices fauves, raies manta de récif, raies léopards, raies porc-épic et pastenagues plumetées figurent aussi dans les signalements.</p>
+        <p>En 2025, quatorze caméras posées dans le parc ont enregistré une pastenague indienne et une pastenague éventail.</p>
+        <p class="note">Beaucoup d'anciens signalements nomment un site de plongée sans coordonnées. Plutôt que de deviner une position, nous plaçons ces espèces sur l'anneau de l'île. Cliquez sur une perle pour voir l'espèce.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-ch="ndzuani" id="ch-ndzuani">
+      <div class="card paper">
+        <div class="kick">Ndzuani</div>
+        <div data-l="en">
+        <h2>Quiet cameras, large landings</h2>
+        <p>None of our <span data-k="ndzDrops">11</span> camera drops around Ndzuani in 2025 recorded a shark or ray.</p>
+        <p>Reports from Ouani tell another story. A <b>bluntnose sixgill shark</b> of 445 cm was landed in 2024, a <b>smalltooth sand tiger</b> and a <b>sicklefin devil ray</b> (Critically Endangered) in 2025. A reef manta landing that year was reported through DAHARI.</p>
+        <p class="note">Ouani records are placed at the Ouani camera site, so their positions are approximate.</p>
+        </div>
+        <div data-l="fr">
+        <h2>Caméras silencieuses, grosses prises</h2>
+        <p>Aucune de nos <span data-k="ndzDrops">11</span> caméras posées autour de Ndzuani en 2025 n'a enregistré de requin ni de raie.</p>
+        <p>Les signalements de Ouani racontent une autre histoire. Un <b>requin griset</b> de 445&nbsp;cm a été débarqué en 2024, puis un <b>requin féroce</b> et une <b>mante chilienne</b> (en danger critique) en 2025. Le débarquement d'une raie manta de récif a aussi été signalé cette année-là par l'intermédiaire de DAHARI.</p>
+        <p class="note">Les signalements de Ouani sont placés sur le site de caméra de Ouani&nbsp;: leur position est approximative.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-ch="fish" id="ch-fish">
+      <div class="card paper">
+        <div class="kick"><span data-l="en">Fisheries monitoring, 2026</span><span data-l="fr">Suivi des pêches, 2026</span></div>
+        <h2><span data-l="en">What reaches the landing sites</span><span data-l="fr">Ce qui arrive aux sites de débarquement</span></h2>
+        <p data-l="en">Since September 2026, enumerators have recorded sharks landed from monitored fishing trips, mostly longlining on Mwali and trolling on Ndzuani.</p>
+        <p data-l="fr">Depuis septembre 2026, des enquêteurs enregistrent les requins débarqués lors de sorties de pêche suivies, surtout à la palangre à Mwali et à la traîne à Ndzuani.</p>
+        <div class="stats">
+          <div class="stat"><span class="num" data-k="landed">42</span><span><span data-l="en">sharks landed on <span data-k="trips">42</span> trips</span><span data-l="fr">requins débarqués lors de <span data-k="trips">42</span> sorties</span></span></div>
+          <div class="stat"><span class="num" data-k="lenRange">69–350 cm</span><span><span data-l="en">total length, median <span data-k="lenMed">131</span> cm</span><span data-l="fr">longueur totale, médiane <span data-k="lenMed">131</span>&nbsp;cm</span></span></div>
+          <div class="stat"><span class="num" data-k="sexes">24 : 16</span><span><span data-l="en">females to males</span><span data-l="fr">femelles pour mâles</span></span></div>
+          <div class="stat"><span class="num" data-k="price">1,000</span><span><span data-l="en">KMF per kg, median</span><span data-l="fr">KMF par kg, médiane</span></span></div>
+        </div>
+        <div class="chart" id="lenChart" aria-label="Length of every landed shark"></div>
+        <p data-l="en">So far <b data-k="landedId">5</b> have a species name: three <b>oceanic whitetips</b> (Critically Endangered, 157 to 188 cm) and two <b>tiger sharks</b> (295 and 350 cm). The rest are waiting for identification from photos.</p>
+        <p data-l="fr">Pour l'instant, <b data-k="landedId">5</b> ont un nom d'espèce&nbsp;: trois <b>requins océaniques</b> (en danger critique, 157 à 188&nbsp;cm) et deux <b>requins tigres</b> (295 et 350&nbsp;cm). Les autres attendent une identification à partir des photos.</p>
+        <p class="note" data-l="en">Landings are linked to trips by date. Landings on days with trips from more than one island are not placed on an island.</p>
+        <p class="note" data-l="fr">Les débarquements sont rattachés aux sorties par la date. Ceux des jours où des sorties partaient de plusieurs îles ne sont pas placés sur une île.</p>
+      </div>
+    </section>
+
+    <section class="step" data-ch="sensitive" id="ch-sensitive">
+      <div class="card paper">
+        <div data-l="en">
+        <div class="kick">A rule we keep</div>
+        <h2>Why some dots are missing</h2>
+        <p>Wedgefishes, guitarfishes and sawfishes are among the most threatened rays in the world, and an exact location can lead fishers to them. Our database rule is to blur their positions on public maps.</p>
+        <p>So the <b>bowmouth guitarfish</b> (Mwali 2014, Ngazidja 2026) and the <b>whitespotted wedgefish</b> landed on Ngazidja in 2024 appear only as beads on the island rings, highlighted now.</p>
+        </div>
+        <div data-l="fr">
+        <div class="kick">Une règle que nous appliquons</div>
+        <h2>Pourquoi certains points manquent</h2>
+        <p>Les poissons-guitares, raies-guitares et poissons-scies comptent parmi les raies les plus menacées au monde, et une position exacte peut mener les pêcheurs jusqu'à eux. La règle de notre base de données est de flouter leur position sur les cartes publiques.</p>
+        <p>Ainsi, la <b>raie-guitare à nez rond</b> (Mwali 2014, Ngazidja 2026) et la <b>grande raie-guitare</b> débarquée à Ngazidja en 2024 n'apparaissent que comme des perles sur les anneaux des îles, mises en évidence ici.</p>
+        </div>
+      </div>
+    </section>
+
+<style>
+.ex h2{font-size:30px}
+.ctl{margin:12px 0}
+.ctl label,.ctl .lab2{display:block;font-size:13.5px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.chips button{min-height:36px;padding:6px 12px;border-radius:99px;border:1.5px solid #bfdcd5;background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button i{width:10px;height:10px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.25)}
+.ctl select,.ctl input[type=range]{width:100%;font-size:16px}
+.ctl select{min-height:44px;border-radius:12px;border:1.5px solid #bfdcd5;padding:8px 10px;background:#fff;color:var(--ink)}
+.ctl input[type=range]{accent-color:var(--teal);height:32px}
+.count{font-size:14px;background:#fff;border-radius:12px;padding:10px 12px;margin-top:10px}
+.row2{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.linkbtn{border:0;background:none;color:var(--teal);font-weight:700;cursor:pointer;padding:8px 0;min-height:44px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14.5px;min-height:36px}
+.chk input{width:20px;height:20px;accent-color:var(--teal)}
+.more summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:44px;display:flex;align-items:center}
+@media(min-width:900px){.ex-step{align-items:flex-start;padding-top:96px}}
+@media(max-width:899px){.ex-step{min-height:175svh}}
+</style>
+    <section class="step ex-step" data-ch="explore" id="ch-explore">
+      <div class="card paper ex">
+        <div class="kick"><span data-l="en">Your turn</span><span data-l="fr">À vous</span></div>
+        <h2><span data-l="en">Explore every record</span><span data-l="fr">Explorez tous les signalements</span></h2>
+        <p class="note" data-l="en">Drag the map, or use two fingers on a phone. Ctrl + scroll or the buttons zoom. Tap any dot or bead.</p>
+        <p class="note" data-l="fr">Faites glisser la carte, ou utilisez deux doigts sur téléphone. Ctrl + molette ou les boutons pour zoomer. Touchez un point ou une perle.</p>
+        <div class="ctl"><span class="lab2"><span data-l="en">Group</span><span data-l="fr">Groupe</span></span><div class="seg" id="fGrp"><button aria-pressed="true" data-v="all"><span data-l="en">All</span><span data-l="fr">Tous</span></button><button aria-pressed="false" data-v="shark"><span data-l="en">Sharks</span><span data-l="fr">Requins</span></button><button aria-pressed="false" data-v="ray"><span data-l="en">Rays</span><span data-l="fr">Raies</span></button></div></div>
+        <div class="ctl"><label for="fSp"><span data-l="en">Species</span><span data-l="fr">Espèce</span></label><select id="fSp"><option value="">All species</option></select></div>
+        <details class="more" id="fMore"><summary><span data-l="en">More filters: source, IUCN status, year</span><span data-l="fr">Plus de filtres&nbsp;: source, statut UICN, année</span></summary>
+        <div class="ctl"><span class="lab2">Source</span><div class="chips" id="fSrc"></div></div>
+        <div class="ctl"><span class="lab2"><span data-l="en">IUCN status</span><span data-l="fr">Statut UICN</span></span><div class="chips" id="fIucn"></div></div>
+        <div class="ctl"><label for="fYear"><span data-l="en">Records from</span><span data-l="fr">Signalements à partir de</span> <b id="fYearV">2013</b> <span data-l="en">onwards</span></label><input type="range" id="fYear" min="2013" max="2026" step="1" value="2013"></div>
+        <label class="chk"><input type="checkbox" id="fDrops" checked> <span data-l="en">Show camera drops</span><span data-l="fr">Afficher les caméras posées</span></label>
+        </details>
+        <div class="count" id="fCount">All records shown.</div>
+        <div class="row2"><button class="linkbtn" id="fReset"><span data-l="en">Reset filters</span><span data-l="fr">Réinitialiser les filtres</span></button><a class="linkbtn" href="#guide" style="text-decoration:none"><span data-l="en">Field guide</span><span data-l="fr">Guide des espèces</span> ↓</a></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<style>
+.band-sec{padding:clamp(56px,8vw,96px) clamp(14px,3vw,40px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.sec-head h2{font-size:clamp(32px,4.2vw,50px);color:#f3faf7}
+.sec-head p{margin:0;color:#cfe9e4;max-width:60ch}
+@media(max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+.wave-top{position:absolute;left:0;right:0;top:-1px;height:40px;display:block;width:100%}
+#guide{background:#0f4a50}
+.gfilt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.gfilt button{min-height:40px;padding:8px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#f3faf7;font-weight:600;cursor:pointer}
+.gfilt button[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:20px}
+.sp{display:flex;flex-direction:column;overflow:hidden;cursor:pointer;border:0;text-align:left;padding:0;font:inherit;transition:transform .2s}
+.sp:hover{transform:translateY(-3px) rotate(-.4deg)}
+.sp .art{aspect-ratio:3/2;background:linear-gradient(#bfeae3,#7fcfc6);position:relative;overflow:hidden}
+.sp .art svg,.sp .art img{display:block;width:100%;height:100%;object-fit:cover}
+.sp .art .pc{position:absolute;left:8px;bottom:8px;font-size:11px;background:rgba(13,50,56,.7);color:#fff;border-radius:99px;padding:2px 8px}
+.sp .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.sp h3{font-size:21px;color:var(--ink)}
+.sp .sci{color:var(--soft);font-size:16px;margin-top:-4px}
+.sp .facts{font-size:13.5px;color:var(--soft);line-height:1.4}
+.sp .isls{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+.chip{font-size:12.5px;font-weight:600;background:#e2f2ed;color:#145b61;border-radius:99px;padding:3px 9px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 10px 3px 4px;background:#fff;color:var(--ink);border:1px solid #d6e8e3;width:max-content}
+.badge i{font-style:normal;font-size:11px;border-radius:99px;padding:1px 6px;color:#fff;background:#888}
+.badge i.CR{background:#d81e05}.badge i.EN{background:#fc7f3f}.badge i.VU{background:#f9e814;color:#3a3300}.badge i.NT{background:#cce226;color:#2c3300}.badge i.LC{background:#60c659}.badge i.DD{background:#d1d1c6;color:#333}
+.flag{font-size:12.5px;color:#a33a1a;font-weight:600}
+.later>h3{font-size:26px;margin:44px 0 6px;color:#f3faf7}
+.later>p{color:#cfe9e4;margin:0 0 14px;max-width:70ch}
+.later ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.later li{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14.5px}
+.later li .sci{font-size:13.5px;color:#a9d6cf;display:block}
+</style>
+<section class="band-sec" id="guide">
+  <svg class="wave-top" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v14c-120 18-260 26-420 8S460-2 300 12 80 30 0 18z" fill="#173f47"/></svg>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="en">Field guide: <span data-k="species">25</span> species on record</span><span data-l="fr">Guide des espèces&nbsp;: <span data-k="species">25</span> espèces signalées</span></h2>
+      <p data-l="en">Every species in the database, with its IUCN Red List status as listed in our reference list, where it has been recorded and how. Illustrations are drawn for this map; tap a card for its records.</p>
+      <p data-l="fr">Toutes les espèces de la base, avec leur statut sur la Liste rouge de l'UICN tel qu'indiqué dans notre liste de référence, les lieux et les modes de signalement. Les illustrations ont été dessinées pour cette carte&nbsp;; touchez une fiche pour voir ses signalements.</p>
+    </div>
+    <div class="gfilt" id="gFilt"><button aria-pressed="true" data-v="all"><span data-l="en">All</span><span data-l="fr">Toutes</span></button><button aria-pressed="false" data-v="shark"><span data-l="en">Sharks</span><span data-l="fr">Requins</span></button><button aria-pressed="false" data-v="ray"><span data-l="en">Rays</span><span data-l="fr">Raies</span></button><button aria-pressed="false" data-v="threat"><span data-l="en">Threatened</span><span data-l="fr">Menacées</span></button></div>
+    <div class="grid" id="gGrid"><p>…</p></div>
+    <div class="later">
+      <h3><span data-l="en">Groups we could not name to species</span><span data-l="fr">Groupes non identifiés à l'espèce</span></h3>
+      <p data-l="en">Footage and reports where only the family or genus is certain, plus landed sharks still waiting for photo identification.</p>
+      <p data-l="fr">Images et signalements où seule la famille ou le genre est certain, et requins débarqués en attente d'identification par photo.</p>
+      <div class="grid" id="gHigher"></div>
+      <h3><span data-l="en">On our list, not yet in the database</span><span data-l="fr">Sur notre liste, pas encore dans la base</span></h3>
+      <p data-l="en"><span data-k="notYet">33</span> more names on our reference list for the Comoros have no record in this database yet. Every survey and report can add one.</p>
+      <p data-l="fr"><span data-k="notYet">33</span> autres noms de notre liste de référence pour les Comores n'ont encore aucun signalement dans cette base. Chaque relevé et chaque observation peut en ajouter un. Sans nom français publié, le nom scientifique est affiché.</p>
+      <ul id="gNot"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#data{background:var(--deep)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.panel{padding:22px 24px}
+.panel h3{font-size:24px;margin-bottom:10px;color:var(--ink)}
+.panel p{margin:0 0 10px}
+.bars{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px}
+.bar .tr{height:16px;background:#e2f2ed;border-radius:99px;overflow:hidden;display:flex}
+.bar .tr i{display:block;height:100%}
+.bar b{text-align:right;font-weight:700}
+.keys{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:10px;color:var(--soft)}
+.keys span{display:inline-flex;gap:5px;align-items:center}
+.keys i{width:10px;height:10px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.howto{display:flex;flex-direction:column-reverse;gap:16px}
+.howto img{width:100%;height:170px;object-fit:cover;object-position:50% 70%;border-radius:14px;display:block}
+.dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14.5px;margin:0}
+.dl dt{font-weight:700}
+.dl dd{margin:0;color:#29484d}
+.recs{margin-top:22px}
+.recs summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px}
+.recs input{width:min(100%,340px);min-height:44px;font-size:16px;border-radius:12px;border:1.5px solid #bfdcd5;padding:8px 12px;margin:6px 0 12px}
+.tbl{max-height:520px;overflow:auto;border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:14px;color:var(--ink)}
+th,td{padding:8px 10px;border-bottom:1px solid #e2efeb;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#e2f2ed;font-weight:700}
+footer{padding:28px clamp(14px,3vw,40px) 40px;color:#a9d6cf;font-size:14px;background:#0a2a2f}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+</style>
+<section class="band-sec" id="data">
+  <svg class="wave-top" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v18c-140-14-300 20-470 10S400 0 240 14 60 22 0 12z" fill="#0f4a50"/></svg>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span data-l="en">Where the records come from</span><span data-l="fr">D'où viennent les signalements</span></h2>
+      <p data-l="en">Built from <b>the Comoros Shark and Ray Database</b>, version <span data-k="version">1.2</span>. Map rebuilt <span data-k="built">15 Dec 2026</span>. When the database changes, the map is regenerated from it.</p>
+      <p data-l="fr">Construite à partir de <b>la base de données requins et raies des Comores</b>, version <span data-k="version">1.2</span>. Carte régénérée le <span data-k="built">15 déc. 2026</span>. À chaque mise à jour de la base, la carte est reconstruite.</p>
+    </div>
+    <div class="cols">
+      <div class="panel paper">
+        <h3><span data-l="en">Records by year and source</span><span data-l="fr">Signalements par année et par source</span></h3>
+        <div class="bars" id="yearBars"></div>
+        <div class="keys" id="srcKeys"></div>
+      </div>
+      <div class="panel paper">
+        <h3><span data-l="en">How to read the map</span><span data-l="fr">Lire la carte</span></h3>
+        <dl class="dl" data-l="en">
+          <dt>Exact</dt><dd>Coordinates recorded in the field (camera drops, boat sightings).</dd>
+          <dt>Named site</dt><dd>Placed at a site we can locate from our survey positions or a town centre. Approximate.</dd>
+          <dt>Island ring</dt><dd>Island known, position not. Older dive reports and most landings.</dd>
+          <dt>Withheld</dt><dd>Wedgefishes, guitarfishes and sawfishes: island only, by database rule.</dd>
+          <dt>IUCN status</dt><dd>As listed in the database reference list (updated <span data-k="spUpd">31 Aug 2026</span>).</dd>
+          <dt>No location</dt><dd><span data-k="noLoc">11</span> records have no island yet; they count in the totals but are not drawn.</dd>
+        </dl>
+        <dl class="dl" data-l="fr">
+          <dt>Exacte</dt><dd>Coordonnées relevées sur le terrain (caméras, observations depuis le bateau).</dd>
+          <dt>Site nommé</dt><dd>Placé sur un site que nous savons localiser grâce à nos positions de relevé ou au centre d'une ville. Approximative.</dd>
+          <dt>Anneau de l'île</dt><dd>Île connue, position inconnue. Anciennes observations de plongée et la plupart des débarquements.</dd>
+          <dt>Masquée</dt><dd>Poissons-guitares, raies-guitares et poissons-scies&nbsp;: île seulement, selon la règle de la base.</dd>
+          <dt>Statut UICN</dt><dd>Tel qu'indiqué dans la liste de référence de la base (mise à jour le <span data-k="spUpd">31 août 2026</span>).</dd>
+          <dt>Sans position</dt><dd><span data-k="noLoc">11</span> signalements n'ont pas encore d'île&nbsp;; ils comptent dans les totaux mais ne sont pas cartographiés.</dd>
+        </dl>
+      </div>
+      <div class="panel paper howto">
+        <div data-l="en">
+          <h3>Add your sightings</h3>
+          <p>Seen or caught a shark or ray in the Comoros? Photos with a date and place are enough to start a record. Every survey goes in, including those with no sharks or rays.</p>
+          <p>Contact Joshua Rambahiniarison, Senior Scientist, CORDIO East Africa: <a href="mailto:jrambahiniarison@cordioea.net">jrambahiniarison@cordioea.net</a></p>
+        </div>
+        <div data-l="fr">
+          <h3>Partagez vos observations</h3>
+          <p>Vous avez vu ou capturé un requin ou une raie aux Comores&nbsp;? Des photos avec une date et un lieu suffisent pour créer un signalement. Tous les relevés sont saisis, y compris ceux sans requin ni raie.</p>
+          <p>Contact&nbsp;: Joshua Rambahiniarison, chercheur principal, CORDIO East Africa&nbsp;: <a href="mailto:jrambahiniarison@cordioea.net">jrambahiniarison@cordioea.net</a></p>
+        </div>
+        <img id="pcImg" src="img/papercut.jpg" alt="Paper-cut illustration of a shark and a turtle swimming over layered teal water" width="637" height="900" loading="lazy">
+      </div>
+    </div>
+    <details class="recs paper panel" id="recDetails">
+      <summary><span data-l="en">All records as a table</span><span data-l="fr">Tous les signalements sous forme de tableau</span></summary>
+      <input type="search" id="recQ" placeholder="Filter by species, island, site or source" aria-label="Filter records">
+      <div class="tbl"><table><thead><tr><th>Date</th><th><span data-l="en">Species</span><span data-l="fr">Espèce</span></th><th><span data-l="en">Count</span><span data-l="fr">Nombre</span></th><th>Source</th><th><span data-l="en">Island</span><span data-l="fr">Île</span></th><th>Site</th><th>Position</th></tr></thead><tbody id="recBody"></tbody></table></div>
+    </details>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span><span data-l="en">CORDIO East Africa · Comoros shark and ray programme</span><span data-l="fr">CORDIO East Africa · programme requins et raies des Comores</span></span>
+    <span data-l="en">Photos: Pexels, joakant and an uncredited paper-cut artist via Pixabay. Illustrations drawn for this map. Islands: geoBoundaries (CC BY 4.0). Seafloor: Natural Earth.</span>
+    <span data-l="fr">Photos&nbsp;: Pexels, joakant et un artiste du papier découpé non crédité, via Pixabay. Illustrations dessinées pour cette carte. Îles&nbsp;: geoBoundaries (CC BY 4.0). Fonds marins&nbsp;: Natural Earth.</span>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="wave" clipPathUnits="objectBoundingBox"><path d="M0,.07 C.18,0 .34,.12 .52,.06 S.84,-.01 1,.07 L1,.93 C.82,1 .64,.88 .46,.94 S.14,1.01 0,.92Z"/></clipPath>
+    <filter id="pc" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2.2" stdDeviation="2.2" flood-color="#062a30" flood-opacity=".38"/></filter>
+  </defs>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- language ---------- */
+let LANG=document.documentElement.getAttribute('data-lang')==='fr'?'fr':'en';
+const FR=()=>LANG==='fr';
+const L=(en,fr)=>FR()?fr:en;
+const IUCN={CR:['Critically Endangered','#d81e05','En danger critique'],EN:['Endangered','#fc7f3f','En danger'],VU:['Vulnerable','#f9e814','Vulnérable'],NT:['Near Threatened','#cce226','Quasi menacé'],LC:['Least Concern','#60c659','Préoccupation mineure'],DD:['Data Deficient','#d1d1c6','Données insuffisantes']};
+const icol=c=>(IUCN[c]||[0,'#cfdcd9'])[1], iname=c=>IUCN[c]?(FR()?IUCN[c][2]:IUCN[c][0]):'';
+const SRC={'BRUVS':['Camera drops (BRUVS)','#ff7a59','Caméras appâtées (BRUVS)'],'Citizen science':['Citizen science','#90d8d0','Science participative'],'CORDIO research':['CORDIO fieldwork','#2aa7a8','Terrain CORDIO'],'Fisheries monitoring':['Fisheries monitoring','#f2c14e','Suivi des pêches'],'Media and social media':['News and social media','#b892e0','Presse et réseaux sociaux'],'Landing report':['Landing reports','#d9b98a','Signalements de débarquement'],'Partner NGO':['Partner NGO','#7fb6ff','ONG partenaire'],'Unspecified':['Unspecified','#cfdcd9','Non précisé']};
+const scol=s=>(SRC[s]||[0,'#cfdcd9'])[1], slab=s=>SRC[s]?(FR()?SRC[s][2]:SRC[s][0]):s;
+const LOC={en:d3.formatLocale({decimal:'.',thousands:',',grouping:[3],currency:['','']}),fr:d3.formatLocale({decimal:',',thousands:' ',grouping:[3],currency:['','']})};
+const fmt=v=>LOC[LANG].format(',')(v), fdec=v=>FR()?String(v).replace('.',','):String(v);
+const MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],fr:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.']};
+const fdate=d=>{if(!d)return L('Date not recorded','Date non renseignée');const p=d.split('-');return p.length===3?`${+p[2]} ${MON[LANG][+p[1]-1]} ${p[0]}`:p[0]};
+const ISL={'Raya bank':'Banc de Raya','Unknown':'Inconnue','Unassigned':'Non attribuée'};
+const iname2=i=>FR()&&ISL[i]?ISL[i]:i;
+const PA={'Moheli National Park':['Mohéli National Park','Parc national de Mohéli'],'Mitsamiouli-Ndroude National Park':['Mitsamiouli-Ndroude National Park','Parc national de Mitsamiouli-Ndroude'],'Shisiwani National Park':['Shisiwani National Park','Parc national de Shisiwani']};
+const paname=n=>PA[n]?(FR()?PA[n][1]:PA[n][0]):n;
+const NOTE={'Caught in a net during CORDIO fieldwork':'Capturé dans un filet lors du terrain CORDIO','Seen from the boat':'Observé depuis le bateau','Photo file names it a whipray; species not entered':"Le nom du fichier photo indique une pastenague ; espèce non saisie",'Female carrying about 40 pups':'Femelle portant environ 40 petits'};
+const note=n=>{if(!n||!FR())return n;if(NOTE[n])return NOTE[n];if(n.startsWith('Protected area: '))return'Aire protégée : '+paname(n.slice(16));if(n.startsWith('Tentative ID: '))return'Identification provisoire : '+n.slice(14);return n};
+const HAB={'algae':'algues','barrel sponge':'éponge barrique','barrel sponges':'éponges barriques','bottom of a rocky reef':'pied de récif rocheux','canyon':'canyon','coral':'coraux','corals':'coraux','degraded reef':'récif dégradé','degraded reef patch':'patch récifal dégradé','offshore bank':'banc au large','open water':'pleine eau','reef patch':'patch récifal','rocky reef':'récif rocheux','rubbles':'débris coralliens','sand':'sable','seafans':'gorgones','seagrass':'herbiers','sponges':'éponges'};
+const hab=h=>{if(!h||!FR())return h;const o=h.split(',').map(x=>{x=x.trim().toLowerCase();const a=x.startsWith('and ');if(a)x=x.slice(4);return(a?'et ':'')+(HAB[x]||x)}).join(', ');return o.charAt(0).toUpperCase()+o.slice(1)};
+const nm=s=>{const S_=SP[s]||{};return FR()?(S_.common_fr||s):(S_.common||s)};
+const nmSci=s=>FR()&&!(SP[s]||{}).common_fr;
+const VIEWS={all:[42.8,-13.08,45.42,-11.3],raya:[42.93,-11.93,43.33,-11.64],north:[43.2,-11.47,43.52,-11.31],mwali:[43.55,-12.52,44.0,-12.2],ndzuani:[44.12,-12.45,44.62,-11.98],fish:[43.5,-12.62,44.68,-11.85]};
+const CH={
+  hero:{v:'all',L:['pa0']},
+  setting:{v:'all',L:[]},
+  bruvs:{v:'all',L:['drops','pa']},
+  raya:{v:'raya',L:['drops','rec'],hi:r=>r.island==='Raya bank'||r.site==='Iconi',pulse:[[43.045,-11.846],[43.2097,-11.7489]]},
+  north:{v:'north',L:['drops','rec','rings'],hi:r=>r.island==='Ngazidja'&&r.year===2026,pulse:[[43.3345,-11.36]]},
+  mwali:{v:'mwali',L:['drops','rec','rings','pa'],hi:r=>r.island==='Mwali'},
+  ndzuani:{v:'ndzuani',L:['drops','rec','rings','pa'],hi:r=>r.island==='Ndzuani'},
+  fish:{v:'fish',L:['catch']},
+  sensitive:{v:'all',L:['rings'],hi:r=>r.prec==='blurred'},
+  explore:{v:'all',L:['drops','rec','rings'],ex:true}
+};
+
+/* ---------- species illustrations (paper-cut, seen from above) ---------- */
+const mix=(a,b,t)=>d3.interpolateRgb(a,b)(t), lite=(c,t)=>mix(c,'#ffffff',t), dark=(c,t)=>mix(c,'#06262b',t);
+const pt=p=>p[0].toFixed(1)+','+p[1].toFixed(1);
+const cr=d3.line().curve(d3.curveCatmullRomClosed.alpha(.5));
+const crO=d3.line().curve(d3.curveCatmullRom.alpha(.5));
+const seed=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h|=0;h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const ART={
+ 'Carcharhinus amblyrhynchos':{t:'shark',c:'#7d949b',tailEdge:'#1f2f35'},
+ 'Carcharhinus melanopterus':{t:'shark',c:'#b0a796',tips:'#151515',blunt:1},
+ 'Triaenodon obesus':{t:'shark',c:'#8b979b',tips:'#ffffff',w:.075,blunt:1},
+ 'Carcharhinus longimanus':{t:'shark',c:'#8d8676',tips:'#f6f4ee',pec:1.55,round:1,w:.095,blunt:1},
+ 'Carcharhinus falciformis':{t:'shark',c:'#6d7b84',w:.07,pec:1.2},
+ 'Carcharhinus leucas':{t:'shark',c:'#8b928c',w:.105,blunt:1},
+ 'Galeocerdo cuvier':{t:'shark',c:'#8f8a76',stripes:1,blunt:1,w:.095},
+ 'Prionace glauca':{t:'shark',c:'#3d6db3',w:.06,pec:1.75,pointy:1,L:200},
+ 'Nebrius ferrugineus':{t:'shark',c:'#b38a58',nurse:1,blunt:1,w:.1},
+ 'Odontaspis ferox':{t:'shark',c:'#9a978c',spots:'#a0553a',two:1,pointy:1,w:.095},
+ 'Hexanchus griseus':{t:'shark',c:'#5e5a55',six:1,blunt:1,w:.1},
+ 'Hexanchidae':{t:'shark',c:'#6b6964',six:1,blunt:1,w:.1},
+ 'Sphyrna lewini':{t:'shark',c:'#8e9ba0',hammer:1,w:.075},
+ 'Sphyrna sp.':{t:'shark',c:'#8e9ba0',hammer:1,w:.075},
+ 'Aetobatus ocellatus':{t:'eagle',c:'#2f3843',spots:'#f4f4f0'},
+ 'Mobula alfredi':{t:'manta',c:'#272c32',shoulder:'#eef0ec'},
+ 'Mobula tarapacana':{t:'manta',c:'#5f5b3e',sickle:1},
+ 'Himantura uarnak':{t:'sting',c:'#d9cba3',shape:'rhomb',leopard:'#3d3427',tail:2.4},
+ 'Urogymnus granulatus':{t:'sting',c:'#58554e',shape:'rhomb',tailTip:'#ffffff',tail:1.6},
+ 'Urogymnus asperrimus':{t:'sting',c:'#c2b08c',shape:'round',thorns:'#f5ecd8',tail:1.1},
+ 'Pastinachus ater':{t:'sting',c:'#6b5d4c',shape:'rhomb',fold:'cow',tail:1.7},
+ 'Taeniurops meyeni':{t:'sting',c:'#4b4b4d',shape:'round',blotch:'#c9c6bf',fold:'fan',tail:1.3},
+ 'Neotrygon caeruleopunctata':{t:'sting',c:'#b88e5c',shape:'rhomb',spots:'#4aa3d9',mask:1,tail:1.4},
+ 'Plesiobatis daviesi':{t:'sting',c:'#6e5e55',shape:'kite',tail:1.1},
+ 'Dasyatidae':{t:'sting',c:'#8a7b66',shape:'rhomb',tail:1.6},
+ 'Rhina ancylostomus':{t:'guitar',c:'#7f918c',spots:'#ffffff',blunt:1,ridges:1},
+ 'Rhynchobatus djiddensis':{t:'guitar',c:'#a39b7c',spots:'#ffffff',pointy:1,eyespot:1},
+ 'Torpedo sinuspersici':{t:'torpedo',c:'#8c6a4a',marble:'#e2cba6'},
+ 'Unidentified':{t:'ghost'},'Pending ID':{t:'ghost'}
+};
+function fin(at,cy,u0,u1,len,back,side,col){
+  const A=at(u0),C=at(u1),tip=[A[0]+back,cy+side*(A[1]+len)];
+  const a=[A[0],cy+side*A[1]*.85],c=[C[0],cy+side*C[1]*.85];
+  const c1=[A[0]+back*.1-3,cy+side*(A[1]+len*.8)],c2=[C[0]+(tip[0]-C[0])*.15,cy+side*(C[1]+len*.3)];
+  return {d:`M${pt(a)}Q${pt(c1)} ${pt(tip)}Q${pt(c2)} ${pt(c)}Z`,tip};
+}
+function sharkArt(o,id){
+  const L=o.L||186,x0=o.hammer?34:24,xb=x0+L*.76,cy=80,W=(o.w||.085)*L;
+  const a=o.blunt?.36:o.pointy?.78:.55,b=1.15,fm=Math.pow(a/(a+b),a)*Math.pow(b/(a+b),b);
+  const hw=u=>W*Math.pow(u,a)*Math.pow(1-u,b)/fm*(1-.1*u)+2.4*u+(o.blunt?1.5:0);
+  const X=u=>x0+u*(xb-x0), at=u=>[X(u),hw(u)];
+  const u0=o.hammer?.06:0,N=28,up=[],lo=[];
+  for(let i=0;i<=N;i++){const u=u0+(1-u0)*i/N;up.push([X(u),cy-hw(u)]);lo.push([X(u),cy+hw(u)])}
+  const c=o.c,cD=dark(c,.22),cL=lite(c,.28);let s='';
+  const pec=(o.pec||1)*(o.nurse?20:24),pb=o.round?20:26;
+  const pf=[fin(at,cy,.2,.32,pec,pb,-1),fin(at,cy,.2,.32,pec,pb,1)];
+  const vf=[fin(at,cy,.66,.74,8,9,-1),fin(at,cy,.66,.74,8,9,1)];
+  const tl=o.nurse||o.six?52:44,ts=o.nurse?7:o.six?9:17;
+  const tail=`M${pt([xb-8,cy-hw(.9)])}Q${pt([xb+tl*.5,cy-ts*.55])} ${pt([xb+tl,cy-ts])}Q${pt([xb+tl*.55,cy-ts*.3])} ${pt([xb+tl*.3,cy+1])}Q${pt([xb+tl*.4,cy+ts*.4])} ${pt([xb+tl*(o.nurse||o.six?.35:.6),cy+ts*.8])}Q${pt([xb+tl*.15,cy+ts*.35])} ${pt([xb-8,cy+hw(.9)])}Z`;
+  s+=`<g filter="url(#pc)">`;
+  for(const f of vf)s+=`<path d="${f.d}" fill="${cD}"/>`;
+  s+=`<path d="${tail}" fill="${c}" ${o.tailEdge?`stroke="${o.tailEdge}" stroke-width="2.2" stroke-linejoin="round"`:''}/>`;
+  for(const f of pf)s+=`<path d="${f.d}" fill="${cD}" ${o.round?`stroke="${cD}" stroke-width="7" stroke-linejoin="round"`:''}/>`;
+  if(o.tips)for(const f of pf)s+=`<path d="${f.d}" fill="${o.tips}" ${o.round?`stroke="${o.tips}" stroke-width="5" stroke-linejoin="round"`:''} transform="translate(${pt(f.tip)}) scale(${o.round?.42:.36}) translate(${-f.tip[0]},${-f.tip[1]})"/>`;
+  if(o.hammer){const H=L*.15,hx=x0-6;s+=`<path d="${crO([[X(.14),cy-hw(.14)],[hx+16,cy-7],[hx+11,cy-H+5],[hx+7,cy-H],[hx+1,cy-H],[hx-2,cy-H+5],[hx-1,cy-H*.55],[hx+2,cy-H*.3],[hx-1,cy-H*.12],[hx-3,cy],[hx-1,cy+H*.12],[hx+2,cy+H*.3],[hx-1,cy+H*.55],[hx-2,cy+H-5],[hx+1,cy+H],[hx+7,cy+H],[hx+11,cy+H-5],[hx+16,cy+7],[X(.14),cy+hw(.14)]])}Z" fill="${c}"/>`}
+  s+=`<path d="${cr([...up,...lo.reverse()])}" fill="${c}"/>`;
+  s+='</g>';
+  s+=`<path d="${cr(d3.range(0,N+1).map(i=>{const u=.05+.85*i/N;return[X(u),cy-hw(u)*.45]}).concat(d3.range(N,-1,-1).map(i=>{const u=.05+.85*i/N;return[X(u),cy+hw(u)*.25]})))}" fill="${cL}" opacity=".55"/>`;
+  if(o.stripes)for(let u=.3;u<.95;u+=.065)s+=`<path d="M${pt([X(u),cy-hw(u)*.86])}Q${pt([X(u)+4,cy])} ${pt([X(u),cy+hw(u)*.86])}" stroke="${dark(c,.5)}" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  if(o.spots){const r=seed(id);for(let i=0;i<26;i++){const u=.12+r()*.78,v=(r()*2-1)*.8;s+=`<circle cx="${X(u).toFixed(1)}" cy="${(cy+v*hw(u)).toFixed(1)}" r="${(1+r()*1.4).toFixed(1)}" fill="${o.spots}" opacity=".85"/>`}}
+  const dors=o.six?[[.62,.74]]:o.nurse?[[.5,.6],[.64,.72]]:o.two?[[.42,.54],[.6,.7]]:[[.36,.52]];
+  dors.forEach(([d0,d1],k)=>{const h=k&&!o.nurse&&!o.two?2:3.4;s+=`<path d="${cr([[X(d0),cy],[X(d1)*.5+X(d0)*.5,cy-h],[X(d1),cy+.4],[X(d1)*.5+X(d0)*.5,cy+h*.7]])}" fill="${cL}" filter="url(#pc)"/>`;if(o.tips)s+=`<circle cx="${X(d1).toFixed(1)}" cy="${cy}" r="2.2" fill="${o.tips}"/>`});
+  if(o.tips){s+=`<circle cx="${(xb+tl-3).toFixed(1)}" cy="${(cy-ts+2).toFixed(1)}" r="3.2" fill="${o.tips}"/>`}
+  const ex=o.hammer?x0-5:X(.07),ey=o.hammer?L*.15-3:hw(.07)*.8;
+  s+=`<circle cx="${ex.toFixed(1)}" cy="${(cy-ey).toFixed(1)}" r="1.9" fill="#0d1a1c"/><circle cx="${ex.toFixed(1)}" cy="${(cy+ey).toFixed(1)}" r="1.9" fill="#0d1a1c"/>`;
+  return s;
+}
+function rayArt(o,id){
+  const cy=80;let s='',c=o.c,cD=dark(c,.2),cL=lite(c,.25),P;
+  if(o.t==='eagle'||o.t==='manta'){
+    const cx=134,sp=o.t==='manta'?75:70,sw=o.sickle?14:0;
+    P=[[cx+30,cy],[cx+16,cy-14],[cx-10-sw,cy-sp],[cx-6-sw,cy-sp+4],[cx-14,cy-22],[cx-30,cy-6],[cx-34,cy],[cx-30,cy+6],[cx-14,cy+22],[cx-6-sw,cy+sp-4],[cx-10-sw,cy+sp],[cx+16,cy+14]];
+    const tl=o.t==='manta'?40:150;
+    s+=`<g filter="url(#pc)"><path d="M${pt([cx-30,cy-2.4])}Q${pt([cx-30-tl*.5,cy-2])} ${pt([cx-30-tl,cy+6])}Q${pt([cx-30-tl*.5,cy+3])} ${pt([cx-30,cy+2.4])}Z" fill="${cD}"/>`;
+    s+=`<path d="${d3.line().curve(d3.curveCardinalClosed.tension(.35))(P)}" fill="${c}"/>`;
+    if(o.t==='eagle')s+=`<ellipse cx="${cx+34}" cy="${cy}" rx="11" ry="7.5" fill="${c}"/>`;
+    else s+=`<path d="M${cx+26},${cy-12}q14,-2 16,4q-9,1 -16,3z M${cx+26},${cy+12}q14,2 16,-4q-9,-1 -16,-3z" fill="${cD}"/>`;
+    s+='</g>';
+    if(o.shoulder)s+=`<path d="M${cx+14},${cy-8}L${cx-12},${cy-40}L${cx-2},${cy-14}Z M${cx+14},${cy+8}L${cx-12},${cy+40}L${cx-2},${cy+14}Z" fill="${o.shoulder}" opacity=".9"/>`;
+    if(o.spots){const r=seed(id);for(let i=0;i<46;i++){const x=cx-30+r()*58,y=cy+(r()*2-1)*(o.t==='eagle'?58:50)*(1-Math.abs(x-cx+4)/62);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.1+r()*1.2).toFixed(1)}" fill="${o.spots}"/>`}}
+    s+=`<path d="${cr([[cx+26,cy],[cx-4,cy-6],[cx-26,cy],[cx-4,cy+6]])}" fill="${cL}" opacity=".5"/>`;
+    s+=`<circle cx="${cx+(o.t==='eagle'?38:28)}" cy="${cy-6}" r="1.8" fill="#0d1a1c"/><circle cx="${cx+(o.t==='eagle'?38:28)}" cy="${cy+6}" r="1.8" fill="#0d1a1c"/>`;
+    return s;
+  }
+  if(o.t==='guitar'){
+    const ox=Object.assign({},o,{w:.1,L:180});s+=sharkArt(ox,id);
+    const x0=24,hx=x0+30;
+    const wedge=o.pointy?[[x0-4,cy],[hx,cy-34],[hx+34,cy-24],[hx+40,cy],[hx+34,cy+24],[hx,cy+34]]:[[x0,cy],[x0+6,cy-20],[hx,cy-36],[hx+34,cy-24],[hx+40,cy],[hx+34,cy+24],[hx,cy+36],[x0+6,cy+20]];
+    s=`<g filter="url(#pc)"><path d="${cr(wedge)}" fill="${o.c}"/></g>`+s;
+    if(o.ridges)s+=`<path d="M${x0+14},${cy-10}q22,-4 40,-2 M${x0+14},${cy+10}q22,4 40,2 M${x0+20},${cy}h36" stroke="${lite(o.c,.4)}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    const r=seed(id+'w');for(let i=0;i<40;i++){const x=x0+8+r()*150,y=cy+(r()*2-1)*(x<hx+40?26:9);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1+r()*1.1).toFixed(1)}" fill="${o.spots}"/>`}
+    if(o.eyespot)s+=`<circle cx="${hx+20}" cy="${cy-14}" r="3.4" fill="#111"/><circle cx="${hx+20}" cy="${cy+14}" r="3.4" fill="#111"/>`;
+    return s;
+  }
+  if(o.t==='torpedo'){
+    const cx=150,R=46;
+    s+=`<g filter="url(#pc)"><path d="M${cx-40},${cy-10}L${cx-110},${cy-7}L${cx-110},${cy+7}L${cx-40},${cy+10}Z" fill="${cD}"/><path d="M${cx-108},${cy-16}Q${cx-128},${cy} ${cx-108},${cy+16}Q${cx-112},${cy} ${cx-108},${cy-16}Z" fill="${cD}"/>`;
+    s+=`<ellipse cx="${cx}" cy="${cy}" rx="${R}" ry="${R*1.04}" fill="${c}"/>`;
+    s+=`<path d="${cr([[cx-70,cy],[cx-62,cy-4],[cx-54,cy],[cx-62,cy+4]])}" fill="${cL}"/><path d="${cr([[cx-92,cy],[cx-85,cy-3],[cx-78,cy],[cx-85,cy+3]])}" fill="${cL}"/></g>`;
+    const r=seed(id);for(let i=0;i<16;i++){const a=r()*6.28,d=r()*R*.8;s+=`<ellipse cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" rx="${(3+r()*5).toFixed(1)}" ry="${(2+r()*3).toFixed(1)}" fill="${o.marble}" opacity=".7"/>`}
+    s+=`<circle cx="${cx+24}" cy="${cy-8}" r="2.2" fill="#0d1a1c"/><circle cx="${cx+24}" cy="${cy+8}" r="2.2" fill="#0d1a1c"/>`;
+    return s;
+  }
+  // stingrays
+  const cx=154,Dl=o.shape==='kite'?92:82,Dw=o.shape==='round'?86:96;
+  if(o.shape==='round')P=d3.range(14).map(i=>{const a=i/14*Math.PI*2;return[cx+Math.cos(a)*Dl/2*(1+.08*Math.cos(a)),cy+Math.sin(a)*Dw/2]});
+  else if(o.shape==='kite')P=[[cx+Dl*.62,cy],[cx+Dl*.2,cy-Dw*.36],[cx-Dl*.05,cy-Dw/2],[cx-Dl*.32,cy-Dw*.3],[cx-Dl/2,cy],[cx-Dl*.32,cy+Dw*.3],[cx-Dl*.05,cy+Dw/2],[cx+Dl*.2,cy+Dw*.36]];
+  else P=[[cx+Dl*.52,cy],[cx+Dl*.22,cy-Dw*.3],[cx-Dl*.02,cy-Dw/2],[cx-Dl*.3,cy-Dw*.3],[cx-Dl/2,cy],[cx-Dl*.3,cy+Dw*.3],[cx-Dl*.02,cy+Dw/2],[cx+Dl*.22,cy+Dw*.3]];
+  const tl=Dl*(o.tail||1.5),rx=cx-Dl/2+4,te=Math.max(4,rx-tl);
+  s+=`<g filter="url(#pc)"><circle cx="${rx+4}" cy="${cy-12}" r="8" fill="${cD}"/><circle cx="${rx+4}" cy="${cy+12}" r="8" fill="${cD}"/>`;
+  s+=`<path d="M${rx},${cy-3.4}Q${(rx+te)/2},${cy-2.4} ${te},${cy+7}Q${(rx+te)/2},${cy+3} ${rx},${cy+3.4}Z" fill="${cD}"/>`;
+  if(o.fold==='cow')s+=`<path d="M${rx-14},${cy+2}Q${rx-60},${cy+14} ${rx-96},${cy+6}Q${rx-60},${cy+5} ${rx-14},${cy-1}Z" fill="${dark(c,.35)}"/>`;
+  if(o.fold==='fan')s+=`<path d="M${rx-40},${cy+3}Q${te+20},${cy+18} ${te+2},${cy+9}Q${te+30},${cy+5} ${rx-40},${cy+1}Z" fill="${dark(c,.3)}"/>`;
+  if(o.tailTip)s+=`<path d="M${te+30},${cy+5}L${te},${cy+7}L${te+30},${cy+6.6}Z" stroke="${o.tailTip}" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<path d="${d3.line().curve(o.shape==='round'?d3.curveCatmullRomClosed:d3.curveCardinalClosed.tension(.3))(P)}" fill="${c}"/></g>`;
+  s+=`<ellipse cx="${cx+6}" cy="${cy}" rx="${Dl*.3}" ry="${Dw*.16}" fill="${cL}" opacity=".45"/>`;
+  const inside=(x,y)=>((x-cx)/(Dl*.46))**2+((y-cy)/(Dw*.42))**2<1;
+  const r=seed(id);
+  const dots=(n,col,r0,r1)=>{let k=0;for(let i=0;i<n*4&&k<n;i++){const x=cx+(r()*2-1)*Dl*.5,y=cy+(r()*2-1)*Dw*.5;if(!inside(x,y))continue;k++;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r0+r()*(r1-r0)).toFixed(1)}" fill="${col}"/>`}};
+  if(o.leopard){let k=0;for(let i=0;i<200&&k<40;i++){const x=cx+(r()*2-1)*Dl*.5,y=cy+(r()*2-1)*Dw*.5;if(!inside(x,y))continue;k++;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2+r()*1.6).toFixed(1)}" fill="none" stroke="${o.leopard}" stroke-width="1.5"/>`}}
+  if(o.blotch)dots(24,o.blotch,2,5);
+  if(o.spots)dots(30,o.spots,1.4,2.6);
+  if(o.thorns)dots(40,o.thorns,.8,1.6);
+  if(o.mask)s+=`<path d="M${cx+20},${cy-16}Q${cx+30},${cy} ${cx+20},${cy+16}L${cx+28},${cy+12}Q${cx+36},${cy} ${cx+28},${cy-12}Z" fill="${dark(c,.45)}" opacity=".7"/>`;
+  s+=`<circle cx="${cx+Dl*.2}" cy="${cy-8}" r="2.2" fill="#0d1a1c"/><circle cx="${cx+Dl*.2}" cy="${cy+8}" r="2.2" fill="#0d1a1c"/>`;
+  return s;
+}
+function art(sci){
+  const o=ART[sci]||{t:'shark',c:'#879a9c'};let inner;
+  if(o.t==='ghost'){inner=`<g fill="none" stroke="#0d3238" stroke-width="2" stroke-dasharray="5 4" opacity=".55">${sharkArt({c:'#000',w:.085},sci).replace(/fill="[^"]*"/g,'').replace(/filter="[^"]*"/g,'').replace(/<circle[^>]*>/g,'')}</g><text x="120" y="92" text-anchor="middle" font-family="Young Serif" font-size="38" fill="#0d3238" opacity=".5">?</text>`}
+  else inner=o.t==='shark'?sharkArt(o,sci):rayArt(o,sci);
+  return `<svg viewBox="0 0 240 160" role="img" aria-label="${L('Illustration of','Illustration de')} ${esc(nm(sci))}"><g transform="rotate(-7 120 80)">${inner}</g></svg>`;
+}
+const PHOTO={'Triaenodon obesus':['img/whitetip.jpg','joakant via Pixabay']};
+
+/* ---------- data ---------- */
+let D,B,SP={},recs=[],proj,gpath,t=d3.zoomIdentity,W=0,H=0,cur='hero',exMode=false,zoom,svg,gz,isl=[];
+const F={grp:'all',src:new Set(),iucn:new Set(),sp:'',y0:2013,drops:true};
+const sp=s=>SP[s]||{sci:s,common:s,group:null,iucn:null,level:'higher'};
+
+Promise.all(['data.json','basemap.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})))
+ .then(([d,b])=>{D=d;B=b;try{init()}catch(e){console.error(e);$('#status').textContent=L('Something went wrong drawing the map: ','Erreur lors du dessin de la carte : ')+e.message}})
+ .catch(e=>{$('#status').textContent=L('The map data could not load (','Les données de la carte n\'ont pas pu être chargées (')+e.message+').'});
+
+function keys(){
+  const S=D.summary,I=D.islands,nb=' ';
+  const notYet=D.species.filter(s=>!s.recorded&&s.sci!=='Unidentified').length;
+  const K={species:S.n_species,threatened:S.n_threatened,records:fmt(S.n_records),drops:S.n_bruvs,hours:fdec(S.bruvs_hours),
+    depthRange:`${fmt(S.bruvs_depth[0])}–${fmt(S.bruvs_depth[1])}${nb}m`,dropsDetect:S.n_bruvs_detect,
+    mwaliRecords:I.Mwali.n_records,mwaliSpecies:I.Mwali.n_species,ndzDrops:I.Ndzuani.bruvs,
+    landed:S.n_landed,trips:S.n_trips,landedId:S.n_landed_id,
+    lenRange:S.landed_len?`${S.landed_len[0]}–${S.landed_len[2]}${nb}cm`:'–',lenMed:S.landed_len?fdec(S.landed_len[1]):'–',
+    sexes:`${S.landed_sex.Female||0} : ${S.landed_sex.Male||0}`,price:S.price_median?fmt(S.price_median):'–',
+    notYet,version:D.meta.version,built:fdate(D.meta.built),spUpd:fdate(D.meta.species_list_updated),
+    noLoc:D.records.filter(r=>r.island==='Unknown').length};
+  $$('[data-k]').forEach(e=>{const v=K[e.dataset.k];if(v!==undefined&&v!==null)e.textContent=v});
+}
+
+function init(){
+  D.species.forEach(s=>SP[s.sci]=s);
+  recs=D.records.map((r,i)=>Object.assign({i},r));
+  F.src=new Set(recs.map(r=>r.source));F.iucn=new Set(Object.keys(IUCN).concat('none'));
+  const ys=recs.map(r=>r.year).filter(Boolean);F.y0=d3.min(ys);
+  $('#fYear').min=F.y0;$('#fYear').max=d3.max(ys);$('#fYear').value=F.y0;$('#fYearV').textContent=F.y0;
+  keys();attrs();
+  $$('.langsw button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.set===LANG);b.onclick=()=>setLang(b.dataset.set)});
+  if(innerWidth<900)$('#legend details').open=false;else $('#fMore').open=true;
+  $('#lgIucn').innerHTML=Object.entries(IUCN).map(([k,v])=>`<span class="sw"><i style="background:${v[1]}"></i>${k}</span>`).join('');
+  buildMap();buildControls();buildGuide();buildData();buildCharts();
+  $('#status').remove();
+  setupScroll();
+}
+
+/* ---------- map ---------- */
+function buildMap(){
+  svg=d3.select('#map');
+  const defs=svg.append('defs');
+  defs.append('filter').attr('id','paper').attr('x','-5%').attr('y','-5%').attr('width','110%').attr('height','110%')
+    .html('<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#031c20" flood-opacity=".45"/>');
+  defs.append('filter').attr('id','paperS').attr('x','-5%').attr('y','-5%').attr('width','110%').attr('height','110%')
+    .html('<feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#031c20" flood-opacity=".3"/>');
+  const bb=B.bbox,frame={type:'Polygon',coordinates:[[[bb[0],bb[1]],[bb[0],bb[3]],[bb[2],bb[3]],[bb[2],bb[1]],[bb[0],bb[1]]]]};
+  proj=d3.geoMercator();gpath=d3.geoPath(proj);
+  const base=svg.append('g').attr('class','basemap');
+  base.append('rect').attr('class','deepest').attr('x',-1e4).attr('y',-1e4).attr('width',3e4).attr('height',3e4).attr('fill','#173f47');
+  const bandCol={3000:'#125e67',2000:'#16848a',1000:'#3fb1b0',200:'#8fd8cf'};
+  // "shallower than X" layers, deepest first, each a paper sheet casting a shadow on the one below
+  B.bathy.slice().sort((a,b)=>b.properties.depth-a.properties.depth).forEach(f=>{
+    const g=base.append('g').attr('filter','url(#paper)').append('g').attr('class','z');
+    g.append('path').attr('class','band').attr('fill',bandCol[f.properties.depth]).attr('fill-rule','evenodd').datum({frame,f});
+  });
+  const wl=base.append('g').append('g').attr('class','z');
+  B.waterlines.forEach((f,i)=>wl.append('path').attr('class','wl').datum(f).attr('stroke-opacity',(.55-i*.06).toFixed(2)).attr('stroke-width',1.1).style('animation-delay',`${-i*.8}s`));
+  const ig=base.append('g').attr('filter','url(#paper)').append('g').attr('class','z');
+  B.islands.forEach(f=>ig.append('path').attr('class','island').datum(f).attr('fill','#e6f3ef').attr('stroke','#9fcfc6').attr('stroke-width',.8));
+  const tcol=['#eff8f5','#f7fcfa','#ffffff'];
+  [0,1,2].forEach(k=>{const g=base.append('g').attr('filter','url(#paperS)').append('g').attr('class','z');
+    B.terraces.forEach(T=>{if(T.layers[k])g.append('path').datum(T.layers[k]).attr('fill',tcol[k])})});
+  gz=base.selectAll('.z');
+  // labels and data layers (screen space)
+  const top=svg.append('g').attr('class','overlay');
+  top.append('g').attr('class','L L-pa');
+  top.append('g').attr('class','water');
+  top.append('g').attr('class','L L-rings');
+  top.append('g').attr('class','L L-drops');
+  top.append('g').attr('class','L L-rec');
+  top.append('g').attr('class','L L-catch');
+  top.append('g').attr('class','islabels');
+  top.append('g').attr('class','pulses');
+  // islands + rings
+  isl=B.islands.map(f=>({name:f.properties.name,alt:f.properties.alt,f,c:d3.geoCentroid(f)}));
+  const raya=D.bruvs.filter(b=>b.island==='Raya bank');
+  if(raya.length)isl.push({name:'Raya bank',c:[d3.mean(raya,b=>b.lon),d3.mean(raya,b=>b.lat)],bank:true});
+  svg.call(zoom=d3.zoom().scaleExtent([.6,60]).filter(e=>exMode&&(e.type==='wheel'?(e.ctrlKey||e.metaKey):e.type==='touchstart'?e.touches.length>1:!e.button)).on('zoom',e=>{t=e.transform;requestAnimationFrame(render)})).on('dblclick.zoom',null);
+  svg.style('touch-action','pan-y');
+  $('#zin').onclick=()=>svg.transition().duration(400).call(zoom.scaleBy,1.6);
+  $('#zout').onclick=()=>svg.transition().duration(400).call(zoom.scaleBy,1/1.6);
+  $('#zreset').onclick=()=>go(CH.explore.v,600);
+  svg.on('click',e=>{if(e.target===svg.node()||e.target.closest('.basemap'))hideTip(true)});
+  const ro=new ResizeObserver(()=>{resize()});ro.observe($('#mapwrap'));
+  resize();
+  drawLayers();
+}
+function resize(){
+  const r=$('#mapwrap').getBoundingClientRect();if(!r.width)return;
+  W=r.width;H=r.height;svg.attr('viewBox',`0 0 ${W} ${H}`);
+  const v=VIEWS.all;proj.fitSize([W,H],{type:'MultiPoint',coordinates:[[v[0],v[1]],[v[2],v[3]]]});
+  svg.selectAll('.band').attr('d',d=>gpath(d.frame)+gpath(d.f));
+  svg.selectAll('.wl,.island').attr('d',gpath);
+  svg.selectAll('.basemap g.z path:not(.band):not(.wl):not(.island)').attr('d',gpath);
+  svg.selectAll('#paper,#paperS').attr('filterUnits','userSpaceOnUse').attr('x',-20).attr('y',-20).attr('width',W+40).attr('height',H+40);
+  const bb=B.bbox,p0=proj([bb[0],bb[3]]),p1=proj([bb[2],bb[1]]);zoom.translateExtent([p0,p1]);
+  isl.forEach(I=>{I.p=proj(I.c);if(I.f){const b=gpath.bounds(I.f);I.rx=(b[1][0]-b[0][0])/2;I.ry=(b[1][1]-b[0][1])/2;I.p=[(b[0][0]+b[1][0])/2,(b[0][1]+b[1][1])/2]}else{I.rx=I.ry=6}});
+  recs.forEach(r=>{if(r.lat!=null)r.p=proj([r.lon,r.lat])});
+  D.bruvs.forEach(b=>b.p=proj([b.lon,b.lat]));
+  go(CH[cur].v,0);
+}
+function focusRect(){
+  if(W>=900){const cw=Math.min(cur==='hero'?540:450,W*(cur==='hero'?.46:.4))+Math.max(14,W*.03);return[cw+30,80,W-60,H-40]}
+  return[10,60,W-10,H*.5];
+}
+function go(v,ms=1300){
+  const b=VIEWS[v],[x0,y0,x1,y1]=focusRect(),a=proj([b[0],b[3]]),c=proj([b[2],b[1]]);
+  const k=Math.min((x1-x0)/(c[0]-a[0]),(y1-y0)/(c[1]-a[1]));
+  const tx=x0+((x1-x0)-k*(c[0]-a[0]))/2-k*a[0],ty=y0+((y1-y0)-k*(c[1]-a[1]))/2-k*a[1];
+  const T=d3.zoomIdentity.translate(tx,ty).scale(k);
+  if(ms)svg.transition().duration(ms).ease(d3.easeCubicInOut).call(zoom.transform,T);else svg.call(zoom.transform,T);
+}
+const S=p=>[t.x+t.k*p[0],t.y+t.k*p[1]];
+const pass=r=>(F.grp==='all'||sp(r.sp).group===F.grp)&&F.src.has(r.source)&&F.iucn.has(sp(r.sp).iucn||'none')&&(!F.sp||r.sp===F.sp)&&(!r.year||r.year>=F.y0);
+function shown(){return CH[cur].ex?recs.filter(pass):recs}
+function drawLayers(){
+  const R=shown();
+  // jitter co-located points in screen space
+  const groups=d3.group(R.filter(r=>r.p),r=>r.lat.toFixed(4)+','+r.lon.toFixed(4));
+  groups.forEach(g=>g.forEach((r,i)=>{const a=i*2.4,d=i?6+3.2*Math.sqrt(i):0;r.j=[Math.cos(a)*d,Math.sin(a)*d]}));
+  const rg=svg.select('.L-rec').selectAll('g.rec').data(R.filter(r=>r.p),r=>r.i);
+  rg.exit().remove();
+  const en=rg.enter().append('g').attr('class',r=>'rec '+(r.prec==='site'?'site':'')).attr('tabindex',0).attr('role','button').attr('aria-label',r=>nm(r.sp)+', '+fdate(r.date));
+  const rad=r=>5.8+2*Math.sqrt(Math.max(0,r.n-1));
+  en.append('circle').attr('class','halo').attr('r',r=>rad(r)+2.7);
+  en.append('circle').attr('class','dot').attr('r',rad).attr('fill',r=>icol(sp(r.sp).iucn));
+  en.on('mouseenter',(e,r)=>showTip(e,recTip(r))).on('mouseleave',()=>hideTip()).on('click',(e,r)=>{e.stopPropagation();showTip(e,recTip(r),true)}).on('keydown',(e,r)=>{if(e.key==='Enter')showTip(e,recTip(r),true)});
+  const showDrops=!CH[cur].ex||F.drops;
+  const dg=svg.select('.L-drops').selectAll('circle.drop').data(showDrops?D.bruvs:[],b=>b.id);
+  dg.exit().remove();
+  dg.enter().append('circle').attr('class','drop').attr('r',4.6).attr('fill',b=>b.detected?'#ff7a59':'rgba(255,255,255,.08)')
+    .on('mouseenter',(e,b)=>showTip(e,dropTip(b))).on('mouseleave',()=>hideTip()).on('click',(e,b)=>{e.stopPropagation();showTip(e,dropTip(b),true)});
+  // rings: species per island
+  isl.forEach(I=>{const rr=R.filter(r=>r.island===I.name&&r.sp!=='Pending ID'&&r.sp!=='Unidentified');I.spp=[...new Set(rr.map(r=>r.sp))].sort((a,b)=>(sp(a).group||'').localeCompare(sp(b).group||'')||rank(sp(a).iucn)-rank(sp(b).iucn))});
+  const ringG=svg.select('.L-rings').selectAll('g.iring').data(isl.filter(I=>I.spp.length),I=>I.name);
+  ringG.exit().remove();
+  const re=ringG.enter().append('g').attr('class','iring');re.append('path').attr('class','ring');
+  const all=svg.select('.L-rings').selectAll('g.iring');
+  all.each(function(I){
+    const b=d3.select(this).selectAll('g.bead').data(I.spp,s=>s);b.exit().remove();
+    const be=b.enter().append('g').attr('class',s=>'bead '+(sp(s).level==='higher'?'higher':'')).attr('tabindex',0).attr('role','button').attr('aria-label',s=>nm(s)+L(' recorded at ',' signalé à ')+iname2(I.name));
+    be.append('circle').attr('r',6.6).attr('fill',s=>icol(sp(s).iucn));
+    be.on('mouseenter',(e,s)=>showTip(e,beadTip(s,I.name))).on('mouseleave',()=>hideTip()).on('click',(e,s)=>{e.stopPropagation();openSpecies(s)}).on('keydown',(e,s)=>{if(e.key==='Enter')openSpecies(s)});
+  });
+  // catch badges
+  const LC=d3.rollup(D.landings,v=>v.length,l=>l.island);
+  const cdat=isl.filter(I=>LC.get(I.name)).map(I=>({I,n:LC.get(I.name),trips:D.trips.filter(x=>x.island===I.name).length}));
+  const cg=svg.select('.L-catch').selectAll('g.cb').data(cdat,d=>d.I.name);cg.exit().remove();
+  const ce=cg.enter().append('g').attr('class','cb');
+  ce.append('circle').attr('r',d=>10+5*Math.sqrt(d.n)).attr('fill','#f2c14e').attr('stroke','#fff').attr('stroke-width',2).attr('filter','url(#pc)');
+  ce.append('text').attr('class','lbl').attr('text-anchor','middle').attr('dy','.35em').style('font','20px Young Serif').style('stroke','none').text(d=>d.n);
+  ce.append('text').attr('class','lbl cbl').attr('text-anchor','middle').attr('dy',d=>16+5*Math.sqrt(d.n)+12);
+  svg.selectAll('.L-catch text.cbl').text(d=>L(`sharks landed, ${d.trips} trip${d.trips>1?'s':''}`,`requins débarqués, ${d.trips} sortie${d.trips>1?'s':''}`));
+  // labels (text reset on every draw so a language switch updates them)
+  const pa=d3.rollups(D.bruvs.filter(b=>b.pa_name),v=>[d3.mean(v,b=>b.lon),d3.max(v,b=>b.lat)],b=>b.pa_name);
+  const pl=svg.select('.L-pa').selectAll('text').data(pa,d=>d[0]);
+  pl.enter().append('text').attr('class','lbl pa').attr('text-anchor','middle');
+  svg.selectAll('.L-pa text').text(d=>paname(d[0]));
+  const wat=[{n:'Mozambique Channel',fr:'Canal du Mozambique',c:[43.75,-12.95]},{n:'Raya bank',fr:'Banc de Raya',c:[43.0,-11.93]}];
+  svg.select('.water').selectAll('text').data(wat).enter().append('text').attr('class','lbl water').attr('text-anchor','middle');
+  svg.selectAll('.water text').text(d=>L(d.n,d.fr));
+  const il=svg.select('.islabels').selectAll('text').data(isl.filter(I=>!I.bank),I=>I.name);
+  il.enter().append('text').attr('class','lbl isl').attr('text-anchor','middle');
+  svg.selectAll('.islabels text').text(I=>I.name+(I.name==='Maore'?L(' · no records yet',' · aucun signalement'):''));
+  render();
+}
+const rank=c=>['CR','EN','VU','NT','LC','DD'].indexOf(c)<0?9:['CR','EN','VU','NT','LC','DD'].indexOf(c);
+function render(){
+  gz.attr('transform',t);
+  svg.selectAll('.L-drops circle').attr('cx',b=>S(b.p)[0]).attr('cy',b=>S(b.p)[1]);
+  svg.selectAll('.L-rec g.rec').attr('transform',r=>{const q=S(r.p);return`translate(${q[0]+r.j[0]},${q[1]+r.j[1]})`});
+  svg.selectAll('.L-rings g.iring').each(function(I){
+    const c=S(I.p),n=I.spp.length,minR=n*15/(2*Math.PI);
+    let rx=Math.max(I.rx*t.k*1.12+16,minR),ry=Math.max(I.ry*t.k*1.06+16,minR);if(I.bank){rx=ry=Math.max(22,minR)}
+    I.ring=[c,rx,ry];
+    d3.select(this).select('.ring').attr('d',`M${c[0]-rx},${c[1]}a${rx},${ry} 0 1,0 ${2*rx},0a${rx},${ry} 0 1,0 ${-2*rx},0`);
+    const per=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry))),step=Math.min(2*Math.PI/n,15.5/per*2*Math.PI);
+    d3.select(this).selectAll('g.bead').attr('transform',(s,i)=>{const a=-Math.PI/2+(i-(n-1)/2)*step;return`translate(${c[0]+Math.cos(a)*rx},${c[1]+Math.sin(a)*ry})`});
+  });
+  svg.selectAll('.L-catch g.cb').attr('transform',d=>{const c=S(d.I.p),o=d.I.bank?[0,40]:[-(d.I.rx*t.k+34),d.I.ry*t.k*.4];return`translate(${c[0]+o[0]},${c[1]+o[1]})`});
+  svg.selectAll('.L-pa text').attr('transform',d=>{const q=S(proj(d[1]));return`translate(${q[0]},${q[1]-14})`});
+  svg.selectAll('.water text').attr('transform',d=>{const q=S(proj(d.c));return`translate(${q[0]},${q[1]})`}).attr('opacity',d=>d.n==='Raya bank'&&t.k<.9?0:1);
+  svg.selectAll('.islabels text').attr('transform',I=>{const c=S(I.p),ringOn=$('#map').classList.contains('on-rings')&&I.ring&&I.spp&&I.spp.length;const dy=ringOn?I.ring[2]+20:I.ry*t.k+20;return`translate(${c[0]},${c[1]+dy})`});
+  svg.selectAll('.pulses circle').attr('cx',d=>S(proj(d))[0]).attr('cy',d=>S(proj(d))[1]);
+  // scale bar
+  const m=[W/2,H/2],g0=proj.invert(t.invert(m)),g1=proj.invert(t.invert([m[0]+100,m[1]]));
+  const km=d3.geoDistance(g0,g1)*6371,nice=[1,2,5,10,20,25,50,100,200].find(v=>v>=km*.6)||km,px=100*nice/km;
+  $('#scalebar i').style.width=px+'px';$('#scalebar span').textContent=nice+' km';
+}
+function setChapter(id){
+  if(!CH[id]||!svg)return;
+  const prevEx=CH[cur]&&CH[cur].ex;cur=id;const c=CH[id];exMode=!!c.ex;
+  const m=$('#map');['drops','rec','rings','catch','pa'].forEach(L=>m.classList.toggle('on-'+L,c.L.includes(L)));
+  $('#mapwrap').classList.toggle('explore',exMode);
+  if(prevEx!==!!c.ex||c.ex)drawLayers();
+  dimmer();
+  const pu=svg.select('.pulses').selectAll('circle').data(c.pulse||[]);pu.exit().remove();pu.enter().append('circle').attr('class','pulse').attr('r',14);
+  hideTip(true);go(c.v);render();
+}
+function dimmer(){
+  const c=CH[cur];
+  svg.selectAll('.L-rec g.rec').classed('dim',r=>c.hi?!c.hi(r):false);
+  svg.selectAll('.L-rings g.bead').classed('dim',function(s){if(!c.hi)return false;const I=d3.select(this.parentNode).datum();return!recs.some(r=>r.sp===s&&r.island===I.name&&c.hi(r))});
+}
+/* ---------- language switch ---------- */
+function attrs(){
+  document.title=L('Sharks and rays of the Comoros','Requins et raies des Comores');
+  $('#heroImg').alt=L('A school of sharks swimming in open blue water, seen from below','Un banc de requins nageant en pleine eau bleue, vu d\'en dessous');
+  $('#pcImg').alt=L('Paper-cut illustration of a shark and a turtle swimming over layered teal water','Illustration en papier découpé d\'un requin et d\'une tortue nageant au-dessus d\'eaux turquoise en couches');
+  $('#recQ').placeholder=L('Filter by species, island, site or source','Filtrer par espèce, île, site ou source');
+  $('#recQ').setAttribute('aria-label',L('Filter records','Filtrer les signalements'));
+  $('#map').setAttribute('aria-label',L('Map of the Comoros archipelago showing shark and ray records','Carte de l\'archipel des Comores avec les signalements de requins et de raies'));
+  $('#depthChart').setAttribute('aria-label',L('Depth of every camera drop by area','Profondeur de chaque caméra posée, par zone'));
+  $('#lenChart').setAttribute('aria-label',L('Length of every landed shark','Longueur de chaque requin débarqué'));
+  [['#zin','Zoom in','Zoomer'],['#zout','Zoom out','Dézoomer'],['#zreset','Reset view','Réinitialiser la vue']].forEach(([s,e,f])=>$(s).setAttribute('aria-label',L(e,f)));
+}
+function setLang(l){
+  if(l!=='en'&&l!=='fr')return;
+  LANG=l;const h=document.documentElement;h.setAttribute('data-lang',l);h.lang=l;
+  try{localStorage.setItem('cs-lang',l)}catch(e){}
+  $$('.langsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));
+  if(!D)return;
+  keys();attrs();hideTip(true);
+  const dlg=$('#spDlg');if(dlg&&dlg.open)dlg.close();
+  svg.selectAll('.L-rec g.rec,.L-rings g.iring').remove();
+  drawLayers();dimmer();
+  relabelControls();count();buildGuide();buildData();drawCharts();
+}
+$$('.langsw button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.set===LANG);b.onclick=()=>setLang(b.dataset.set)});
+function setupScroll(){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setChapter(e.target.dataset.ch)})},{rootMargin:'-48% 0px -48% 0px'});
+  $$('.step').forEach(s=>io.observe(s));
+}
+
+/* ---------- tooltips ---------- */
+const tip=$('#tip');let pinned=false;
+const POS={point:['Exact position','Position exacte'],site:['At a named site, approximate','Site nommé, position approximative'],island:['Island known, position not recorded','Île connue, position non enregistrée'],blurred:['Position withheld (protected species)','Position masquée (espèce protégée)']};
+const pos=p=>POS[p]?L(...POS[p]):'';
+const KIND={landed:['landed','débarqué'],caught:['caught','capturé'],seen:['seen alive','observé vivant']};
+function badge(c){return c?`<span class="badge"><i class="${c}">${c}</i>${iname(c)}</span>`:''}
+function head(s){return nmSci(s)?`<h4 class="sci">${esc(s)}</h4>`:`<h4>${esc(nm(s))}</h4><div class="sci">${esc(s)}</div>`}
+function where(r){return esc([r.site,iname2(r.island)].filter(x=>x&&x!=='Unknown'&&x!=='Inconnue').join(', '))}
+function recTip(r){const s=sp(r.sp);return`${head(r.sp)}<div class="meta">${fdate(r.date)} · ${esc(slab(r.source))} · ${L(...(KIND[r.kind]||KIND.seen))}</div><div>${r.n>1?`<b>${r.n}</b> ${L('individuals','individus')} · `:''}${where(r)}${r.depth?` · ${fmt(r.depth)} m`:''}${r.length?` · ${r.length} cm`:''}</div><div class="meta">${pos(r.prec)}</div>${r.note?`<div class="meta">${esc(note(r.note))}</div>`:''}<div class="badge">${badge(s.iucn)}</div>`}
+function dropTip(b){return`<h4>${L('Camera drop','Caméra posée')}</h4><div class="meta">${fdate(b.date)} · ${esc(b.site||'')}, ${esc(iname2(b.island))}</div><div>${b.depth?fmt(b.depth)+L(' m deep',' m de profondeur'):''}${b.effort?` · ${Math.round(b.effort)} ${L('min of video','min de vidéo')}`:''}</div><div>${b.detected?b.species.map(x=>`<b>${esc(nm(x.sp))}</b>${x.n>1?' × '+x.n:''}`).join(', '):L('No sharks or rays recorded','Aucun requin ni raie enregistré')}</div>${b.habitat?`<div class="meta">${esc(hab(b.habitat))}</div>`:''}${b.pa_name?`<div class="meta">${esc(paname(b.pa_name))}</div>`:''}`}
+function beadTip(s,isl){const S_=sp(s),n=recs.filter(r=>r.sp===s&&r.island===isl).length;return`${head(s)}<div>${L(`${n} record${n>1?'s':''} at`,`${n} signalement${n>1?'s':''} à`)} ${esc(iname2(isl))}</div><div class="badge">${badge(S_.iucn)}</div><div class="meta">${L('Click for all records','Cliquez pour voir tous les signalements')}</div>`}
+function showTip(e,html,pin){
+  if(pinned&&!pin)return;pinned=!!pin;tip.innerHTML=html+(pin?`<div class="meta" style="margin-top:6px">${L('Click the map to close','Cliquez sur la carte pour fermer')}</div>`:'');tip.classList.add('show');tip.classList.toggle('pinned',pinned);
+  const r=$('#mapwrap').getBoundingClientRect(),x=(e.clientX??r.width/2)-r.left,y=(e.clientY??r.height/2)-r.top,w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.min(Math.max(8,x+14),W-w-8)+'px';tip.style.top=Math.min(Math.max(70,y-h/2),H-h-8)+'px';
+}
+function hideTip(force){if(pinned&&!force)return;pinned=false;tip.classList.remove('show','pinned')}
+
+/* ---------- species sheet ---------- */
+function openSpecies(s){
+  const S_=sp(s),rr=recs.filter(r=>r.sp===s).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  let dlg=$('#spDlg');
+  if(!dlg){dlg=document.createElement('dialog');dlg.id='spDlg';document.body.append(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})}
+  const ph=PHOTO[s];
+  dlg.innerHTML=`<div class="dl-in paper"><button class="x" aria-label="${L('Close','Fermer')}">×</button><div class="dl-art">${ph?`<img src="${ph[0]}" alt="${esc(nm(s))}">`:art(s)}</div><div class="dl-body">${nmSci(s)?`<h3 class="sci">${esc(s)}</h3>`:`<h3>${esc(nm(s))}</h3><div class="sci">${esc(s)}</div>`}<p>${badge(S_.iucn)} ${S_.family?`<span class="chip">${esc(S_.family)}</span>`:''}</p><table><thead><tr><th>Date</th><th>${L('Where','Lieu')}</th><th>Source</th><th>${L('Count','Nombre')}</th></tr></thead><tbody>${rr.map(r=>`<tr><td>${fdate(r.date)}</td><td>${where(r)||L('Not recorded','Non renseigné')}${r.prec==='blurred'?L(' (site withheld)',' (site masqué)'):''}</td><td>${esc(slab(r.source))}</td><td>${r.n}</td></tr>`).join('')}</tbody></table></div></div>`;
+  dlg.querySelector('.x').onclick=()=>dlg.close();
+  dlg.showModal();
+}
+
+/* ---------- explorer controls ---------- */
+function buildControls(){
+  const srcs=[...new Set(recs.map(r=>r.source))].sort((a,b)=>recs.filter(r=>r.source===b).length-recs.filter(r=>r.source===a).length);
+  $('#fSrc').innerHTML=srcs.map(s=>`<button aria-pressed="true" data-v="${esc(s)}"><i style="background:${scol(s)}"></i><span></span></button>`).join('');
+  $('#fIucn').innerHTML=Object.keys(IUCN).map(k=>`<button aria-pressed="true" data-v="${k}"><i style="background:${IUCN[k][1]}"></i>${k}</button>`).join('')+`<button aria-pressed="true" data-v="none"><i style="background:#cfdcd9"></i><span></span></button>`;
+  relabelControls();
+  const upd=()=>{drawLayers();count()};
+  $('#fGrp').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.grp=b.dataset.v;$$('#fGrp button').forEach(x=>x.setAttribute('aria-pressed',x===b));upd()};
+  const tog=(sel,set)=>{$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',!on);on?set.delete(b.dataset.v):set.add(b.dataset.v);upd()}};
+  tog('#fSrc',F.src);tog('#fIucn',F.iucn);
+  $('#fSp').onchange=e=>{F.sp=e.target.value;upd()};
+  $('#fYear').oninput=e=>{F.y0=+e.target.value;$('#fYearV').textContent=F.y0;upd()};
+  $('#fDrops').onchange=e=>{F.drops=e.target.checked;upd()};
+  $('#fReset').onclick=()=>{F.grp='all';F.sp='';F.src=new Set(recs.map(r=>r.source));F.iucn=new Set(Object.keys(IUCN).concat('none'));F.y0=+$('#fYear').min;F.drops=true;
+    $('#fSp').value='';$('#fYear').value=F.y0;$('#fYearV').textContent=F.y0;$('#fDrops').checked=true;$$('#fGrp button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='all'));$$('#fSrc button,#fIucn button').forEach(x=>x.setAttribute('aria-pressed',true));upd()};
+  count();
+}
+function relabelControls(){
+  const opts=D.species.filter(s=>s.recorded).map(s=>({v:s.sci,t:nm(s.sci)})).sort((a,b)=>a.t.localeCompare(b.t,LANG));
+  $('#fSp').innerHTML=`<option value="">${L('All species','Toutes les espèces')}</option>`+opts.map(o=>`<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
+  $('#fSp').value=F.sp;
+  $$('#fSrc button').forEach(b=>b.querySelector('span').textContent=slab(b.dataset.v));
+  $$('#fIucn button').forEach(b=>{if(b.dataset.v==='none')b.querySelector('span').textContent=L('Not assessed','Non évalué');else b.title=iname(b.dataset.v)});
+}
+function count(){
+  const R=recs.filter(pass),pts=R.filter(r=>r.p).length,ring=R.filter(r=>!r.p&&r.island!=='Unknown').length,none=R.length-pts-ring;
+  $('#fCount').innerHTML=FR()?`<b>${R.length}</b> signalements sur ${recs.length} correspondent. <b>${pts}</b> en points, <b>${ring}</b> sur les anneaux des îles${none?`, ${none} sans position`:''}.`:`<b>${R.length}</b> of ${recs.length} records match. <b>${pts}</b> drawn as dots, <b>${ring}</b> on island rings${none?`, ${none} without a location`:''}.`;
+}
+
+/* ---------- field guide ---------- */
+function card(s){
+  const ph=PHOTO[s.sci],yrs=s.years.length?(s.years[0]===s.years[s.years.length-1]?s.years[0]:s.years[0]+'–'+s.years[s.years.length-1]):'';
+  const n=s.n_records,a=s.n_individuals,sciOnly=nmSci(s.sci);
+  return`<div class="sp paper" role="button" tabindex="0" data-sci="${esc(s.sci)}" data-g="${s.group||''}" data-t="${['CR','EN','VU'].includes(s.iucn)?1:0}">
+  <div class="art">${ph?`<img src="${ph[0]}" alt="${esc(nm(s.sci))}" loading="lazy"><span class="pc">Photo${L(':',' :')} ${esc(ph[1])}</span>`:art(s.sci)}</div>
+  <div class="body">${sciOnly?`<h3 class="sci" style="color:var(--ink)">${esc(s.sci)}</h3>`:`<h3>${esc(nm(s.sci))}</h3><div class="sci">${esc(s.sci)}</div>`}${badge(s.iucn)}
+  <div class="facts">${L(`${n} record${n>1?'s':''}`,`${n} signalement${n>1?'s':''}`)}${a>n?L(`, ${a} animals`,`, ${a} individus`):''}${yrs?` · ${yrs}`:''}<br>${esc(s.sources.map(slab).join(', '))}${s.max_length?`<br>${L('Largest measured','Plus grand mesuré')}${L(':',' :')} ${s.max_length} cm`:''}</div>
+  ${s.sensitive?`<div class="flag">${L('Locations withheld','Positions masquées')}</div>`:''}
+  <div class="isls">${s.islands.map(i=>`<span class="chip">${esc(iname2(i))}</span>`).join('')}</div></div></div>`;
+}
+let gView='all';
+function buildGuide(){
+  const rec=D.species.filter(s=>s.recorded),spp=rec.filter(s=>s.level==='species').sort((a,b)=>(a.group||'').localeCompare(b.group||'')*-1||rank(a.iucn)-rank(b.iucn)||b.n_records-a.n_records);
+  $('#gGrid').innerHTML=spp.map(card).join('');
+  $('#gHigher').innerHTML=rec.filter(s=>s.level==='higher').sort((a,b)=>b.n_records-a.n_records).map(card).join('');
+  $('#gNot').innerHTML=D.species.filter(s=>!s.recorded&&s.sci!=='Unidentified').map(s=>({s,t:nm(s.sci)})).sort((a,b)=>rank(a.s.iucn)-rank(b.s.iucn)||a.t.localeCompare(b.t,LANG)).map(({s,t})=>`<li><span>${nmSci(s.sci)?`<span class="sci" style="color:inherit;font-size:15px">${esc(s.sci)}</span>`:`${esc(t)}<span class="sci">${esc(s.sci)}</span>`}</span>${s.iucn?`<span class="badge" title="${iname(s.iucn)}"><i class="${s.iucn}">${s.iucn}</i></span>`:''}</li>`).join('');
+  $$('#gGrid .sp,#gHigher .sp').forEach(b=>{b.onclick=()=>openSpecies(b.dataset.sci);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSpecies(b.dataset.sci)}}});
+  const apply=()=>{$$('#gFilt button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===gView));$$('#gGrid .sp').forEach(c=>c.hidden=!(gView==='all'||(gView==='threat'?c.dataset.t==='1':c.dataset.g===gView)))};
+  $('#gFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;gView=b.dataset.v;apply()};
+  apply();
+}
+
+/* ---------- data section ---------- */
+function buildData(){
+  const yrs=d3.range(d3.min(recs,r=>r.year),d3.max(recs,r=>r.year)+1),srcs=[...new Set(recs.map(r=>r.source))];
+  const mx=d3.max(yrs,y=>recs.filter(r=>r.year===y).length);
+  $('#yearBars').innerHTML=yrs.map(y=>{const rr=recs.filter(r=>r.year===y);return`<div class="bar"><span>${y}</span><div class="tr" style="width:${Math.max(rr.length/mx*100,.5)}%">${srcs.map(s=>{const n=rr.filter(r=>r.source===s).length;return n?`<i style="width:${n/rr.length*100}%;background:${scol(s)}" title="${esc(slab(s))}: ${n}"></i>`:''}).join('')}</div><b>${rr.length}</b></div>`}).join('');
+  $('#srcKeys').innerHTML=srcs.map(s=>`<span><i style="background:${scol(s)}"></i>${esc(slab(s))} (${recs.filter(r=>r.source===s).length})</span>`).join('');
+  const rows=recs.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const draw=q=>{q=q.toLowerCase();$('#recBody').innerHTML=rows.filter(r=>!q||[nm(r.sp),sp(r.sp).common,r.sp,r.island,iname2(r.island),r.site,slab(r.source)].join(' ').toLowerCase().includes(q)).map(r=>`<tr><td>${fdate(r.date)}</td><td>${nmSci(r.sp)?'':esc(nm(r.sp))+'<br>'}<span class="sci">${esc(r.sp)}</span></td><td>${r.n}</td><td>${esc(slab(r.source))}</td><td>${esc(iname2(r.island))}</td><td>${r.prec==='blurred'?L('Withheld','Masqué'):esc(r.site||'')}</td><td>${esc(pos(r.prec))}</td></tr>`).join('')};
+  draw($('#recQ').value||'');$('#recQ').oninput=e=>draw(e.target.value);
+}
+
+/* ---------- small charts in the story cards ---------- */
+function buildCharts(){
+  const ro=new ResizeObserver(()=>drawCharts());ro.observe($('#depthChart'));ro.observe($('#lenChart'));
+  drawCharts();
+}
+function drawCharts(){
+  const dc=$('#depthChart'),lc=$('#lenChart');
+  const drawDepth=()=>{const w=dc.clientWidth;if(!w)return;const areas=['Ngazidja','Raya bank','Mwali','Ndzuani'],rh=26,ml=FR()?92:74,h=areas.length*rh+26;
+    const x=d3.scaleLog().domain([1,1500]).range([ml,w-6]);
+    let s=`<svg viewBox="0 0 ${w} ${h}" height="${h}">`;
+    areas.forEach((a,i)=>{s+=`<text class="lab" x="0" y="${i*rh+17}">${iname2(a)}</text><line x1="${ml}" x2="${w-6}" y1="${i*rh+13}" y2="${i*rh+13}" stroke="#cfe6df"/>`});
+    [1,10,100,1000].forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="0" y2="${areas.length*rh}" stroke="#e3f0ec"/><text x="${x(v)}" y="${h-4}" text-anchor="middle">${fmt(v)} m</text>`});
+    const r=seed('depth');
+    D.bruvs.filter(b=>b.depth).forEach(b=>{const i=areas.indexOf(b.island);if(i<0)return;s+=`<circle cx="${x(b.depth).toFixed(1)}" cy="${(i*rh+13+(r()*2-1)*5).toFixed(1)}" r="4.6" fill="${b.detected?'#ff7a59':'#fff'}" stroke="${b.detected?'#a8371a':'#2aa7a8'}" stroke-width="1.4"/>`});
+    dc.innerHTML=s+'</svg>'};
+  const drawLen=()=>{const w=lc.clientWidth;if(!w)return;const LL=D.landings.filter(l=>l.length);const x=d3.scaleLinear().domain([0,d3.max(LL,l=>l.length)+20]).range([4,w-4]);
+    const bins=d3.group(LL,l=>Math.floor(l.length/20));const maxn=d3.max([...bins.values()],v=>v.length);const gh=9,h=maxn*gh+34;
+    let s=`<svg viewBox="0 0 ${w} ${h}" height="${h}"><rect x="2" y="${h-26}" width="${w-4}" height="10" rx="3" fill="#f2c14e" opacity=".55"/>`;
+    const stp=w<460?100:50,last=Math.floor(x.domain()[1]/stp)*stp;
+    for(let v=0;v<=x.domain()[1];v+=stp)s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${h-26}" y2="${h-18}" stroke="#7a5a10"/><text x="${x(v)}" y="${h-4}" text-anchor="${v===0?'start':'middle'}">${v}${v===last?' cm':''}</text>`;
+    bins.forEach((v,k)=>v.sort((a,b)=>(a.sp==='Pending ID')-(b.sp==='Pending ID')).forEach((l,i)=>{const cx=x(k*20+10),cy=h-32-i*gh,col=l.sex==='Female'?'#ff7a59':l.sex==='Male'?'#2aa7a8':'#b9c8c5';
+      s+=`<path d="M${cx-9},${cy}q6,-4 13,-1l4,-3 -1,4 1,4 -4,-3q-7,3 -13,-1z" fill="${col}" ${l.sp!=='Pending ID'?'stroke="#0d2a2f" stroke-width="1.3"':''}/>`}));
+    lc.innerHTML=s+'</svg><div class="note" style="margin-top:4px">'+L('<span style="color:#c4421f;font-weight:700">Coral</span>: female · <span style="color:#0e7b82;font-weight:700">teal</span>: male · outlined: identified to species. One shark per glyph, 20 cm bins.','<span style="color:#c4421f;font-weight:700">Corail</span>&nbsp;: femelle · <span style="color:#0e7b82;font-weight:700">bleu-vert</span>&nbsp;: mâle · contour&nbsp;: identifié à l\'espèce. Un requin par silhouette, classes de 20&nbsp;cm.')+'</div>'};
+  drawDepth();drawLen();
+}
+}
+</script>
+<style>
+dialog#spDlg{border:0;padding:0;background:none;max-width:min(620px,94vw);width:100%;color:var(--ink)}
+dialog#spDlg::backdrop{background:rgba(5,30,34,.6);backdrop-filter:blur(3px)}
+.dl-in{position:relative;overflow:hidden}
+.dl-art{aspect-ratio:2/1;background:linear-gradient(#bfeae3,#7fcfc6)}
+.dl-art svg,.dl-art img{width:100%;height:100%;object-fit:cover;display:block}
+.dl-body{padding:18px 22px 22px;max-height:52vh;overflow:auto}
+.dl-body h3{font-size:28px}
+.dl-body .sci{color:var(--soft);font-size:18px}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);font-size:24px;cursor:pointer;color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.25);z-index:2}
+</style>
+</body>
+</html>

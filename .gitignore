@@ -1,0 +1,5 @@
+# Keep the raw database and internal working files out of this public repository
+*.xlsx
+*.xls
+data_issues.csv
+sites_gazetteer.csv
